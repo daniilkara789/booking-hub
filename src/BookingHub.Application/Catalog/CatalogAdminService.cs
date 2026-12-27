@@ -1,0 +1,156 @@
+using System;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using BookingHub.Application.Common;
+using BookingHub.Domain.Entities;
+using BookingHub.Domain.Exceptions;
+using Microsoft.EntityFrameworkCore;
+
+namespace BookingHub.Application.Catalog
+{
+    public sealed class CatalogAdminService : ICatalogAdminService
+    {
+        private readonly IBookingDbContext _dbContext;
+
+        public CatalogAdminService(IBookingDbContext dbContext)
+        {
+            _dbContext = dbContext;
+        }
+
+        public async Task<Guid> CreateCategoryAsync(CreateCategoryRequest request, CancellationToken cancellationToken)
+        {
+            var category = new ServiceCategory(
+                request.Code,
+                request.Name,
+                request.SlotStepMinutes,
+                request.MinLeadTimeMinutes,
+                request.ChangeDeadlineMinutes,
+                request.MaxAdvanceDays);
+
+            _dbContext.Categories.Add(category);
+            await _dbContext.SaveChangesAsync(cancellationToken);
+
+            return category.Id;
+        }
+
+        public async Task<Guid> CreateSpecializationAsync(
+            Guid categoryId,
+            CreateSpecializationRequest request,
+            CancellationToken cancellationToken)
+        {
+            await EnsureCategoryExistsAsync(categoryId, cancellationToken);
+
+            var specialization = new Specialization(categoryId, request.Code, request.Name);
+            _dbContext.Specializations.Add(specialization);
+            await _dbContext.SaveChangesAsync(cancellationToken);
+
+            return specialization.Id;
+        }
+
+        public async Task<Guid> CreateOrganizationAsync(
+            CreateOrganizationRequest request,
+            CancellationToken cancellationToken)
+        {
+            await EnsureCategoryExistsAsync(request.CategoryId, cancellationToken);
+
+            var organization = new Organization(
+                request.CategoryId,
+                request.Name,
+                request.Address,
+                request.TimeZoneId,
+                request.CurrencyCode);
+
+            _dbContext.Organizations.Add(organization);
+            await _dbContext.SaveChangesAsync(cancellationToken);
+
+            return organization.Id;
+        }
+
+        public async Task<Guid> CreateServiceAsync(
+            Guid organizationId,
+            CreateServiceRequest request,
+            CancellationToken cancellationToken)
+        {
+            await EnsureSpecializationFitsAsync(organizationId, request.SpecializationId, cancellationToken);
+
+            var service = new ServiceOffering(
+                organizationId,
+                request.SpecializationId,
+                request.Name,
+                request.Description,
+                request.DurationMinutes,
+                request.Price);
+
+            _dbContext.Services.Add(service);
+            await _dbContext.SaveChangesAsync(cancellationToken);
+
+            return service.Id;
+        }
+
+        public async Task<Guid> CreateSpecialistAsync(
+            Guid organizationId,
+            CreateSpecialistRequest request,
+            CancellationToken cancellationToken)
+        {
+            await EnsureSpecializationFitsAsync(organizationId, request.SpecializationId, cancellationToken);
+
+            var specialist = new Specialist(organizationId, request.SpecializationId, request.FullName, request.Bio);
+            _dbContext.Specialists.Add(specialist);
+            await _dbContext.SaveChangesAsync(cancellationToken);
+
+            return specialist.Id;
+        }
+
+        public async Task SetWorkingHoursAsync(
+            Guid specialistId,
+            SetWorkingHoursRequest request,
+            CancellationToken cancellationToken)
+        {
+            Specialist specialist = await _dbContext.Specialists
+                .SingleOrDefaultAsync(candidate => candidate.Id == specialistId, cancellationToken)
+                ?? throw new NotFoundException(nameof(Specialist), specialistId);
+
+            specialist.SetWorkingHours(request.Intervals.Select(
+                interval => new WorkingInterval(interval.DayOfWeek, interval.StartTime, interval.EndTime)));
+
+            await _dbContext.SaveChangesAsync(cancellationToken);
+        }
+
+        private async Task EnsureCategoryExistsAsync(Guid categoryId, CancellationToken cancellationToken)
+        {
+            if (!await _dbContext.Categories.AnyAsync(category => category.Id == categoryId, cancellationToken))
+            {
+                throw new NotFoundException(nameof(ServiceCategory), categoryId);
+            }
+        }
+
+        /// <summary>
+        /// Checks that the specialization belongs to the category of the organization,
+        /// so that a dentist can not appear in a barbershop
+        /// </summary>
+        /// <param name="organizationId">Organization which is being filled</param>
+        /// <param name="specializationId">Specialization of the new service or specialist</param>
+        /// <param name="cancellationToken">Cancellation token</param>
+        private async Task EnsureSpecializationFitsAsync(
+            Guid organizationId,
+            Guid specializationId,
+            CancellationToken cancellationToken)
+        {
+            Organization organization = await _dbContext.Organizations
+                .AsNoTracking()
+                .SingleOrDefaultAsync(candidate => candidate.Id == organizationId, cancellationToken)
+                ?? throw new NotFoundException(nameof(Organization), organizationId);
+
+            Specialization specialization = await _dbContext.Specializations
+                .AsNoTracking()
+                .SingleOrDefaultAsync(candidate => candidate.Id == specializationId, cancellationToken)
+                ?? throw new NotFoundException(nameof(Specialization), specializationId);
+
+            if (specialization.CategoryId != organization.CategoryId)
+            {
+                throw new BusinessRuleException("The specialization belongs to another category.");
+            }
+        }
+    }
+}

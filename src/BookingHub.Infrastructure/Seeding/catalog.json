@@ -1,0 +1,460 @@
+[
+  {
+    "category": {
+      "code": "barbershop",
+      "name": "Барбершоп",
+      "slotStepMinutes": 30,
+      "minLeadTimeMinutes": 60,
+      "changeDeadlineMinutes": 120,
+      "maxAdvanceDays": 30
+    },
+    "specializations": [
+      {
+        "code": "barber",
+        "name": "Барбер"
+      },
+      {
+        "code": "colorist",
+        "name": "Колорист"
+      }
+    ],
+    "organizations": [
+      {
+        "name": "Барбершоп «Бритва»",
+        "address": "Москва, ул. Примерная, 1",
+        "timeZoneId": "Europe/Moscow",
+        "currencyCode": "RUB",
+        "services": [
+          {
+            "specialization": "barber",
+            "name": "Мужская стрижка",
+            "description": "Консультация, стрижка, мытьё головы и укладка",
+            "durationMinutes": 60,
+            "price": 2200
+          },
+          {
+            "specialization": "barber",
+            "name": "Стрижка машинкой",
+            "description": "Стрижка под одну или две насадки",
+            "durationMinutes": 30,
+            "price": 1300
+          },
+          {
+            "specialization": "barber",
+            "name": "Моделирование бороды",
+            "description": "Коррекция формы и уход",
+            "durationMinutes": 30,
+            "price": 1400
+          },
+          {
+            "specialization": "barber",
+            "name": "Стрижка и борода",
+            "description": "Комплекс: стрижка и моделирование бороды",
+            "durationMinutes": 90,
+            "price": 3300
+          },
+          {
+            "specialization": "barber",
+            "name": "Королевское бритьё",
+            "description": "Бритьё опасной бритвой с распариванием",
+            "durationMinutes": 60,
+            "price": 2000
+          },
+          {
+            "specialization": "barber",
+            "name": "Детская стрижка",
+            "description": "Для детей до 12 лет",
+            "durationMinutes": 45,
+            "price": 1600
+          },
+          {
+            "specialization": "colorist",
+            "name": "Камуфляж седины",
+            "description": "Тонирование волос или бороды",
+            "durationMinutes": 45,
+            "price": 1900
+          }
+        ],
+        "specialists": [
+          {
+            "specialization": "barber",
+            "fullName": "Артём Волков",
+            "bio": "Классические и современные стрижки",
+            "schedule": [
+              {
+                "days": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday"
+                ],
+                "startTime": "10:00:00",
+                "endTime": "14:00:00"
+              },
+              {
+                "days": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday"
+                ],
+                "startTime": "15:00:00",
+                "endTime": "20:00:00"
+              }
+            ]
+          },
+          {
+            "specialization": "barber",
+            "fullName": "Максим Орлов",
+            "bio": "Борода и бритьё опасной бритвой",
+            "schedule": [
+              {
+                "days": [
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "startTime": "11:00:00",
+                "endTime": "15:00:00"
+              },
+              {
+                "days": [
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "startTime": "16:00:00",
+                "endTime": "21:00:00"
+              }
+            ]
+          },
+          {
+            "specialization": "colorist",
+            "fullName": "Кирилл Белов",
+            "bio": "Тонирование и камуфляж седины",
+            "schedule": [
+              {
+                "days": [
+                  "Tuesday",
+                  "Thursday",
+                  "Saturday"
+                ],
+                "startTime": "12:00:00",
+                "endTime": "20:00:00"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "category": {
+      "code": "private-clinic",
+      "name": "Частная клиника",
+      "slotStepMinutes": 15,
+      "minLeadTimeMinutes": 120,
+      "changeDeadlineMinutes": 1440,
+      "maxAdvanceDays": 60
+    },
+    "specializations": [
+      {
+        "code": "therapist",
+        "name": "Терапевт"
+      },
+      {
+        "code": "cardiologist",
+        "name": "Кардиолог"
+      },
+      {
+        "code": "neurologist",
+        "name": "Невролог"
+      },
+      {
+        "code": "dermatologist",
+        "name": "Дерматолог"
+      },
+      {
+        "code": "ophthalmologist",
+        "name": "Офтальмолог"
+      },
+      {
+        "code": "dentist",
+        "name": "Стоматолог"
+      },
+      {
+        "code": "pediatrician",
+        "name": "Педиатр"
+      }
+    ],
+    "organizations": [
+      {
+        "name": "Клиника «Здоровье»",
+        "address": "Москва, ул. Примерная, 10",
+        "timeZoneId": "Europe/Moscow",
+        "currencyCode": "RUB",
+        "services": [
+          {
+            "specialization": "therapist",
+            "name": "Первичный приём терапевта",
+            "description": "Осмотр, сбор анамнеза, план обследования",
+            "durationMinutes": 30,
+            "price": 2500
+          },
+          {
+            "specialization": "therapist",
+            "name": "Повторный приём терапевта",
+            "description": null,
+            "durationMinutes": 15,
+            "price": 1800
+          },
+          {
+            "specialization": "cardiologist",
+            "name": "Приём кардиолога",
+            "description": "Консультация с расшифровкой ЭКГ",
+            "durationMinutes": 45,
+            "price": 3800
+          },
+          {
+            "specialization": "cardiologist",
+            "name": "ЭхоКГ",
+            "description": "Ультразвуковое исследование сердца",
+            "durationMinutes": 30,
+            "price": 4200
+          },
+          {
+            "specialization": "neurologist",
+            "name": "Приём невролога",
+            "description": null,
+            "durationMinutes": 45,
+            "price": 3500
+          },
+          {
+            "specialization": "dermatologist",
+            "name": "Приём дерматолога",
+            "description": null,
+            "durationMinutes": 30,
+            "price": 3000
+          },
+          {
+            "specialization": "dermatologist",
+            "name": "Дерматоскопия",
+            "description": "Осмотр новообразований кожи",
+            "durationMinutes": 15,
+            "price": 1500
+          },
+          {
+            "specialization": "ophthalmologist",
+            "name": "Приём офтальмолога",
+            "description": "Проверка зрения и осмотр глазного дна",
+            "durationMinutes": 30,
+            "price": 2900
+          },
+          {
+            "specialization": "dentist",
+            "name": "Осмотр стоматолога",
+            "description": "Осмотр и план лечения",
+            "durationMinutes": 30,
+            "price": 1500
+          },
+          {
+            "specialization": "dentist",
+            "name": "Лечение кариеса",
+            "description": "Один зуб, с анестезией",
+            "durationMinutes": 60,
+            "price": 6500
+          },
+          {
+            "specialization": "dentist",
+            "name": "Профессиональная гигиена",
+            "description": "Ультразвук и полировка",
+            "durationMinutes": 60,
+            "price": 5500
+          },
+          {
+            "specialization": "pediatrician",
+            "name": "Приём педиатра",
+            "description": null,
+            "durationMinutes": 30,
+            "price": 2700
+          }
+        ],
+        "specialists": [
+          {
+            "specialization": "therapist",
+            "fullName": "Анна Смирнова",
+            "bio": "Врач-терапевт",
+            "schedule": [
+              {
+                "days": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday"
+                ],
+                "startTime": "09:00:00",
+                "endTime": "13:00:00"
+              },
+              {
+                "days": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday"
+                ],
+                "startTime": "14:00:00",
+                "endTime": "18:00:00"
+              }
+            ]
+          },
+          {
+            "specialization": "cardiologist",
+            "fullName": "Игорь Лебедев",
+            "bio": "Врач-кардиолог",
+            "schedule": [
+              {
+                "days": [
+                  "Monday",
+                  "Wednesday",
+                  "Friday"
+                ],
+                "startTime": "08:00:00",
+                "endTime": "14:00:00"
+              }
+            ]
+          },
+          {
+            "specialization": "neurologist",
+            "fullName": "Мария Козлова",
+            "bio": "Врач-невролог",
+            "schedule": [
+              {
+                "days": [
+                  "Tuesday",
+                  "Thursday",
+                  "Saturday"
+                ],
+                "startTime": "12:00:00",
+                "endTime": "20:00:00"
+              }
+            ]
+          },
+          {
+            "specialization": "dermatologist",
+            "fullName": "Елена Новикова",
+            "bio": "Врач-дерматолог",
+            "schedule": [
+              {
+                "days": [
+                  "Monday",
+                  "Wednesday",
+                  "Friday"
+                ],
+                "startTime": "08:00:00",
+                "endTime": "14:00:00"
+              }
+            ]
+          },
+          {
+            "specialization": "ophthalmologist",
+            "fullName": "Павел Морозов",
+            "bio": "Врач-офтальмолог",
+            "schedule": [
+              {
+                "days": [
+                  "Tuesday",
+                  "Thursday",
+                  "Saturday"
+                ],
+                "startTime": "12:00:00",
+                "endTime": "20:00:00"
+              }
+            ]
+          },
+          {
+            "specialization": "dentist",
+            "fullName": "Сергей Павлов",
+            "bio": "Врач-стоматолог, терапевт",
+            "schedule": [
+              {
+                "days": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday"
+                ],
+                "startTime": "09:00:00",
+                "endTime": "13:00:00"
+              },
+              {
+                "days": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday"
+                ],
+                "startTime": "14:00:00",
+                "endTime": "18:00:00"
+              }
+            ]
+          },
+          {
+            "specialization": "dentist",
+            "fullName": "Ольга Фёдорова",
+            "bio": "Врач-стоматолог, гигиенист",
+            "schedule": [
+              {
+                "days": [
+                  "Tuesday",
+                  "Thursday",
+                  "Saturday"
+                ],
+                "startTime": "12:00:00",
+                "endTime": "20:00:00"
+              }
+            ]
+          },
+          {
+            "specialization": "pediatrician",
+            "fullName": "Наталья Соколова",
+            "bio": "Врач-педиатр",
+            "schedule": [
+              {
+                "days": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday"
+                ],
+                "startTime": "09:00:00",
+                "endTime": "13:00:00"
+              },
+              {
+                "days": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday"
+                ],
+                "startTime": "14:00:00",
+                "endTime": "18:00:00"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

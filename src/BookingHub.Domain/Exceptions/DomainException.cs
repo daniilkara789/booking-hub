@@ -7,9 +7,18 @@ namespace BookingHub.Domain.Exceptions
     /// </summary>
     public abstract class DomainException : Exception
     {
-        protected DomainException(string message, Exception? innerException = null)
-            : base(message, innerException)
+        public ErrorCode Code { get; }
+
+        /// <summary>
+        /// Values for the placeholders of the localized message
+        /// </summary>
+        public object[] Arguments { get; }
+
+        protected DomainException(ErrorCode code, object[] arguments, Exception? innerException = null)
+            : base(code.ToString(), innerException)
         {
+            Code = code;
+            Arguments = arguments;
         }
     }
 }

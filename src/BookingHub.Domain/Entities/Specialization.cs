@@ -1,4 +1,5 @@
 using System;
+using BookingHub.Domain.Localization;
 
 namespace BookingHub.Domain.Entities
 {
@@ -10,13 +11,13 @@ namespace BookingHub.Domain.Entities
         public Guid Id { get; private set; }
         public Guid CategoryId { get; private set; }
         public string Code { get; private set; } = string.Empty;
-        public string Name { get; private set; } = string.Empty;
+        public LocalizedText Name { get; private set; } = null!;
 
         private Specialization()
         {
         }
 
-        public Specialization(Guid categoryId, string code, string name)
+        public Specialization(Guid categoryId, string code, LocalizedText name)
         {
             Id = Guid.CreateVersion7();
             CategoryId = categoryId;

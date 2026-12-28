@@ -10,7 +10,7 @@ namespace BookingHub.Infrastructure.Persistence.Configurations
         {
             builder.Property(category => category.Id).ValueGeneratedNever();
             builder.Property(category => category.Code).HasMaxLength(50);
-            builder.Property(category => category.Name).HasMaxLength(200);
+            builder.HasLocalizedText(category => category.Name, 200);
             builder.HasIndex(category => category.Code).IsUnique();
             builder.HasMany(category => category.Specializations)
                 .WithOne()

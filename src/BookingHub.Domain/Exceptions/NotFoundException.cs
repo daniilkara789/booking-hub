@@ -1,9 +1,11 @@
+using System;
+
 namespace BookingHub.Domain.Exceptions
 {
     public sealed class NotFoundException : DomainException
     {
-        public NotFoundException(string entityName, object key)
-            : base($"{entityName} '{key}' was not found.")
+        public NotFoundException(ErrorCode code, Guid id)
+            : base(code, new object[] { id })
         {
         }
     }

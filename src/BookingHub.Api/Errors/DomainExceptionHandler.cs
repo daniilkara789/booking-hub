@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using BookingHub.Application.Localization;
 using BookingHub.Domain.Exceptions;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Http;
@@ -13,6 +14,8 @@ namespace BookingHub.Api.Errors
     /// </summary>
     public sealed class DomainExceptionHandler : IExceptionHandler
     {
+        private const string CODE_EXTENSION = "code";
+
         private readonly IProblemDetailsService _problemDetailsService;
 
         public DomainExceptionHandler(IProblemDetailsService problemDetailsService)
@@ -25,7 +28,7 @@ namespace BookingHub.Api.Errors
             Exception exception,
             CancellationToken cancellationToken)
         {
-            if (exception is not DomainException)
+            if (exception is not DomainException domainException)
             {
                 return false;
             }
@@ -39,7 +42,8 @@ namespace BookingHub.Api.Errors
                 ProblemDetails = new ProblemDetails
                 {
                     Status = statusCode,
-                    Detail = exception.Message
+                    Detail = Messages.Get(domainException.Code.ToString(), domainException.Arguments),
+                    Extensions = { [CODE_EXTENSION] = domainException.Code.ToString() }
                 }
             });
         }

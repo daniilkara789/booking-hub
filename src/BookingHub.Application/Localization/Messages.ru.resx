@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="InvalidCredentials" xml:space="preserve">
+    <value>Неверная почта или пароль.</value>
+  </data>
+  <data name="EmailAlreadyRegistered" xml:space="preserve">
+    <value>Пользователь с такой почтой уже существует.</value>
+  </data>
+  <data name="CategoryNotFound" xml:space="preserve">
+    <value>Категория «{0}» не найдена.</value>
+  </data>
+  <data name="SpecializationNotFound" xml:space="preserve">
+    <value>Специализация «{0}» не найдена.</value>
+  </data>
+  <data name="OrganizationNotFound" xml:space="preserve">
+    <value>Организация «{0}» не найдена.</value>
+  </data>
+  <data name="ServiceNotFound" xml:space="preserve">
+    <value>Услуга «{0}» не найдена.</value>
+  </data>
+  <data name="SpecialistNotFound" xml:space="preserve">
+    <value>Специалист «{0}» не найден.</value>
+  </data>
+  <data name="BookingNotFound" xml:space="preserve">
+    <value>Запись «{0}» не найдена.</value>
+  </data>
+  <data name="SpecializationFromAnotherCategory" xml:space="preserve">
+    <value>Специализация относится к другой категории.</value>
+  </data>
+  <data name="ServiceNotProvided" xml:space="preserve">
+    <value>Специалист не оказывает эту услугу.</value>
+  </data>
+  <data name="InvalidWorkingInterval" xml:space="preserve">
+    <value>Рабочий интервал должен заканчиваться позже, чем начинается.</value>
+  </data>
+  <data name="TimeNotInSchedule" xml:space="preserve">
+    <value>Этого времени нет в расписании специалиста.</value>
+  </data>
+  <data name="TimeOutsideBookingWindow" xml:space="preserve">
+    <value>Выбранное время слишком близко или слишком далеко.</value>
+  </data>
+  <data name="TimeAlreadyTaken" xml:space="preserve">
+    <value>Это время уже занято.</value>
+  </data>
+  <data name="VisitNotStarted" xml:space="preserve">
+    <value>Визит ещё не начался.</value>
+  </data>
+  <data name="ChangeDeadlinePassed" xml:space="preserve">
+    <value>Изменить запись можно не позднее чем за {0} мин. до визита.</value>
+  </data>
+  <data name="BookingAlreadyCompleted" xml:space="preserve">
+    <value>Визит уже завершён.</value>
+  </data>
+  <data name="BookingAlreadyCancelled" xml:space="preserve">
+    <value>Запись уже отменена.</value>
+  </data>
+  <data name="RecordChanged" xml:space="preserve">
+    <value>Данные изменил другой запрос.</value>
+  </data>
+  <data name="RecordAlreadyExists" xml:space="preserve">
+    <value>Такая запись в базе уже есть.</value>
+  </data>
+  <data name="UnknownTimeZone" xml:space="preserve">
+    <value>Неизвестный часовой пояс.</value>
+  </data>
+  <data name="OverlappingIntervals" xml:space="preserve">
+    <value>Рабочие интервалы одного дня не должны пересекаться.</value>
+  </data>
+  <data name="ValidationFailed" xml:space="preserve">
+    <value>В запросе есть ошибки.</value>
+  </data>
+  <data name="Status400" xml:space="preserve">
+    <value>Неверный запрос</value>
+  </data>
+  <data name="Status401" xml:space="preserve">
+    <value>Требуется вход</value>
+  </data>
+  <data name="Status403" xml:space="preserve">
+    <value>Доступ запрещён</value>
+  </data>
+  <data name="Status404" xml:space="preserve">
+    <value>Не найдено</value>
+  </data>
+  <data name="Status405" xml:space="preserve">
+    <value>Метод не поддерживается</value>
+  </data>
+  <data name="Status409" xml:space="preserve">
+    <value>Конфликт</value>
+  </data>
+  <data name="Status415" xml:space="preserve">
+    <value>Неподдерживаемый тип данных</value>
+  </data>
+  <data name="Status422" xml:space="preserve">
+    <value>Нарушено правило записи</value>
+  </data>
+  <data name="Status429" xml:space="preserve">
+    <value>Слишком много запросов</value>
+  </data>
+  <data name="Status500" xml:space="preserve">
+    <value>Внутренняя ошибка сервера</value>
+  </data>
+</root>

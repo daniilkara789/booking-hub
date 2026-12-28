@@ -22,7 +22,7 @@ namespace BookingHub.Application.Catalog
         {
             var category = new ServiceCategory(
                 request.Code,
-                request.Name,
+                request.Name.ToText(),
                 request.SlotStepMinutes,
                 request.MinLeadTimeMinutes,
                 request.ChangeDeadlineMinutes,
@@ -41,7 +41,7 @@ namespace BookingHub.Application.Catalog
         {
             await EnsureCategoryExistsAsync(categoryId, cancellationToken);
 
-            var specialization = new Specialization(categoryId, request.Code, request.Name);
+            var specialization = new Specialization(categoryId, request.Code, request.Name.ToText());
             _dbContext.Specializations.Add(specialization);
             await _dbContext.SaveChangesAsync(cancellationToken);
 
@@ -56,8 +56,8 @@ namespace BookingHub.Application.Catalog
 
             var organization = new Organization(
                 request.CategoryId,
-                request.Name,
-                request.Address,
+                request.Name.ToText(),
+                request.Address.ToText(),
                 request.TimeZoneId,
                 request.CurrencyCode);
 
@@ -77,8 +77,8 @@ namespace BookingHub.Application.Catalog
             var service = new ServiceOffering(
                 organizationId,
                 request.SpecializationId,
-                request.Name,
-                request.Description,
+                request.Name.ToText(),
+                request.Description?.ToText(),
                 request.DurationMinutes,
                 request.Price);
 
@@ -95,7 +95,11 @@ namespace BookingHub.Application.Catalog
         {
             await EnsureSpecializationFitsAsync(organizationId, request.SpecializationId, cancellationToken);
 
-            var specialist = new Specialist(organizationId, request.SpecializationId, request.FullName, request.Bio);
+            var specialist = new Specialist(
+                organizationId,
+                request.SpecializationId,
+                request.FullName.ToText(),
+                request.Bio?.ToText());
             _dbContext.Specialists.Add(specialist);
             await _dbContext.SaveChangesAsync(cancellationToken);
 
@@ -109,7 +113,7 @@ namespace BookingHub.Application.Catalog
         {
             Specialist specialist = await _dbContext.Specialists
                 .SingleOrDefaultAsync(candidate => candidate.Id == specialistId, cancellationToken)
-                ?? throw new NotFoundException(nameof(Specialist), specialistId);
+                ?? throw new NotFoundException(ErrorCode.SpecialistNotFound, specialistId);
 
             specialist.SetWorkingHours(request.Intervals.Select(
                 interval => new WorkingInterval(interval.DayOfWeek, interval.StartTime, interval.EndTime)));
@@ -121,7 +125,7 @@ namespace BookingHub.Application.Catalog
         {
             if (!await _dbContext.Categories.AnyAsync(category => category.Id == categoryId, cancellationToken))
             {
-                throw new NotFoundException(nameof(ServiceCategory), categoryId);
+                throw new NotFoundException(ErrorCode.CategoryNotFound, categoryId);
             }
         }
 
@@ -140,16 +144,16 @@ namespace BookingHub.Application.Catalog
             Organization organization = await _dbContext.Organizations
                 .AsNoTracking()
                 .SingleOrDefaultAsync(candidate => candidate.Id == organizationId, cancellationToken)
-                ?? throw new NotFoundException(nameof(Organization), organizationId);
+                ?? throw new NotFoundException(ErrorCode.OrganizationNotFound, organizationId);
 
             Specialization specialization = await _dbContext.Specializations
                 .AsNoTracking()
                 .SingleOrDefaultAsync(candidate => candidate.Id == specializationId, cancellationToken)
-                ?? throw new NotFoundException(nameof(Specialization), specializationId);
+                ?? throw new NotFoundException(ErrorCode.SpecializationNotFound, specializationId);
 
             if (specialization.CategoryId != organization.CategoryId)
             {
-                throw new BusinessRuleException("The specialization belongs to another category.");
+                throw new BusinessRuleException(ErrorCode.SpecializationFromAnotherCategory);
             }
         }
     }

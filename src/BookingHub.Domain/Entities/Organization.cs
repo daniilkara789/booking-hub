@@ -1,4 +1,5 @@
 using System;
+using BookingHub.Domain.Localization;
 
 namespace BookingHub.Domain.Entities
 {
@@ -7,8 +8,8 @@ namespace BookingHub.Domain.Entities
         public Guid Id { get; private set; }
         public Guid CategoryId { get; private set; }
         public ServiceCategory Category { get; private set; } = null!;
-        public string Name { get; private set; } = string.Empty;
-        public string Address { get; private set; } = string.Empty;
+        public LocalizedText Name { get; private set; } = null!;
+        public LocalizedText Address { get; private set; } = null!;
 
         /// <summary>
         /// IANA time zone, working hours of the specialists are specified in it
@@ -21,7 +22,12 @@ namespace BookingHub.Domain.Entities
         {
         }
 
-        public Organization(Guid categoryId, string name, string address, string timeZoneId, string currencyCode)
+        public Organization(
+            Guid categoryId,
+            LocalizedText name,
+            LocalizedText address,
+            string timeZoneId,
+            string currencyCode)
         {
             Id = Guid.CreateVersion7();
             CategoryId = categoryId;

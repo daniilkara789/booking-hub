@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using BookingHub.Application.Localization;
 using FluentValidation;
 
 namespace BookingHub.Application.Catalog
@@ -17,7 +18,7 @@ namespace BookingHub.Application.Catalog
             RuleFor(request => request.Intervals)
                 .NotNull()
                 .Must(HaveNoOverlaps)
-                .WithMessage("Working intervals of the same day must not overlap.");
+                .WithMessage(_ => Messages.Get(Messages.OVERLAPPING_INTERVALS));
         }
 
         private static bool HaveNoOverlaps(IReadOnlyList<WorkingIntervalDto>? intervals)

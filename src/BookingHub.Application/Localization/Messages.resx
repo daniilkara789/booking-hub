@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="InvalidCredentials" xml:space="preserve">
+    <value>Email or password is incorrect.</value>
+  </data>
+  <data name="EmailAlreadyRegistered" xml:space="preserve">
+    <value>A user with this email already exists.</value>
+  </data>
+  <data name="CategoryNotFound" xml:space="preserve">
+    <value>Category '{0}' was not found.</value>
+  </data>
+  <data name="SpecializationNotFound" xml:space="preserve">
+    <value>Specialization '{0}' was not found.</value>
+  </data>
+  <data name="OrganizationNotFound" xml:space="preserve">
+    <value>Organization '{0}' was not found.</value>
+  </data>
+  <data name="ServiceNotFound" xml:space="preserve">
+    <value>Service '{0}' was not found.</value>
+  </data>
+  <data name="SpecialistNotFound" xml:space="preserve">
+    <value>Specialist '{0}' was not found.</value>
+  </data>
+  <data name="BookingNotFound" xml:space="preserve">
+    <value>Booking '{0}' was not found.</value>
+  </data>
+  <data name="SpecializationFromAnotherCategory" xml:space="preserve">
+    <value>The specialization belongs to another category.</value>
+  </data>
+  <data name="ServiceNotProvided" xml:space="preserve">
+    <value>The specialist does not provide this service.</value>
+  </data>
+  <data name="InvalidWorkingInterval" xml:space="preserve">
+    <value>The working interval must end after it starts.</value>
+  </data>
+  <data name="TimeNotInSchedule" xml:space="preserve">
+    <value>The requested time is not in the schedule of the specialist.</value>
+  </data>
+  <data name="TimeOutsideBookingWindow" xml:space="preserve">
+    <value>The requested time is too soon or too far in the future.</value>
+  </data>
+  <data name="TimeAlreadyTaken" xml:space="preserve">
+    <value>The requested time is already taken.</value>
+  </data>
+  <data name="VisitNotStarted" xml:space="preserve">
+    <value>The visit has not started yet.</value>
+  </data>
+  <data name="ChangeDeadlinePassed" xml:space="preserve">
+    <value>The booking can be changed no later than {0} minutes before the visit.</value>
+  </data>
+  <data name="BookingAlreadyCompleted" xml:space="preserve">
+    <value>The booking is already completed.</value>
+  </data>
+  <data name="BookingAlreadyCancelled" xml:space="preserve">
+    <value>The booking is already cancelled.</value>
+  </data>
+  <data name="RecordChanged" xml:space="preserve">
+    <value>The record was changed by another request.</value>
+  </data>
+  <data name="RecordAlreadyExists" xml:space="preserve">
+    <value>Such a record already exists.</value>
+  </data>
+  <data name="UnknownTimeZone" xml:space="preserve">
+    <value>Unknown time zone.</value>
+  </data>
+  <data name="OverlappingIntervals" xml:space="preserve">
+    <value>Working intervals of the same day must not overlap.</value>
+  </data>
+  <data name="ValidationFailed" xml:space="preserve">
+    <value>The request contains errors.</value>
+  </data>
+  <data name="Status400" xml:space="preserve">
+    <value>Bad request</value>
+  </data>
+  <data name="Status401" xml:space="preserve">
+    <value>Authentication is required</value>
+  </data>
+  <data name="Status403" xml:space="preserve">
+    <value>Access is denied</value>
+  </data>
+  <data name="Status404" xml:space="preserve">
+    <value>Not found</value>
+  </data>
+  <data name="Status405" xml:space="preserve">
+    <value>The method is not allowed</value>
+  </data>
+  <data name="Status409" xml:space="preserve">
+    <value>Conflict</value>
+  </data>
+  <data name="Status415" xml:space="preserve">
+    <value>Unsupported media type</value>
+  </data>
+  <data name="Status422" xml:space="preserve">
+    <value>A booking rule is violated</value>
+  </data>
+  <data name="Status429" xml:space="preserve">
+    <value>Too many requests</value>
+  </data>
+  <data name="Status500" xml:space="preserve">
+    <value>Internal server error</value>
+  </data>
+</root>

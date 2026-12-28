@@ -5,6 +5,7 @@ using System.Net;
 using System.Threading.Tasks;
 using BookingHub.Api.Controllers;
 using BookingHub.Application.Catalog;
+using BookingHub.Application.Localization;
 using BookingHub.Application.Scheduling;
 using Xunit;
 
@@ -58,7 +59,7 @@ namespace BookingHub.IntegrationTests
             Guid categoryId = await CreateAsync(admin, "/api/admin/categories", new CreateCategoryRequest
             {
                 Code = "car-service",
-                Name = "Car service",
+                Name = new LocalizedTextDto { Ru = "Car service" },
                 SlotStepMinutes = 60,
                 MinLeadTimeMinutes = 0,
                 ChangeDeadlineMinutes = 0,
@@ -67,23 +68,33 @@ namespace BookingHub.IntegrationTests
             Guid specializationId = await CreateAsync(
                 admin,
                 $"/api/admin/categories/{categoryId}/specializations",
-                new CreateSpecializationRequest { Code = "mechanic", Name = "Mechanic" });
+                new CreateSpecializationRequest { Code = "mechanic", Name = new LocalizedTextDto { Ru = "Mechanic" } });
             Guid organizationId = await CreateAsync(admin, "/api/admin/organizations", new CreateOrganizationRequest
             {
                 CategoryId = categoryId,
-                Name = "Garage",
-                Address = "Example street, 1",
+                Name = new LocalizedTextDto { Ru = "Garage" },
+                Address = new LocalizedTextDto { Ru = "Example street, 1" },
                 TimeZoneId = "Asia/Yekaterinburg",
                 CurrencyCode = "RUB"
             });
             Guid serviceId = await CreateAsync(
                 admin,
                 $"/api/admin/organizations/{organizationId}/services",
-                new CreateServiceRequest { SpecializationId = specializationId, Name = "Oil change", DurationMinutes = 60, Price = 1000m });
+                new CreateServiceRequest
+                {
+                    SpecializationId = specializationId,
+                    Name = new LocalizedTextDto { Ru = "Oil change" },
+                    DurationMinutes = 60,
+                    Price = 1000m
+                });
             Guid specialistId = await CreateAsync(
                 admin,
                 $"/api/admin/organizations/{organizationId}/specialists",
-                new CreateSpecialistRequest { SpecializationId = specializationId, FullName = "Mechanic" });
+                new CreateSpecialistRequest
+                {
+                    SpecializationId = specializationId,
+                    FullName = new LocalizedTextDto { Ru = "Mechanic" }
+                });
 
             var workingHours = new SetWorkingHoursRequest
             {
@@ -108,7 +119,7 @@ namespace BookingHub.IntegrationTests
         {
             ApiClient anonymous = ApiClient.CreateAnonymous(_factory);
             ApiClient customer = await ApiClient.CreateCustomerAsync(_factory);
-            var request = new CreateCategoryRequest { Code = "x", Name = "x", SlotStepMinutes = 30, MaxAdvanceDays = 1 };
+            var request = new CreateCategoryRequest { Code = "x", Name = new LocalizedTextDto { Ru = "x" }, SlotStepMinutes = 30, MaxAdvanceDays = 1 };
 
             Assert.Equal(HttpStatusCode.Unauthorized, await anonymous.PostStatusAsync("/api/admin/categories", request));
             Assert.Equal(HttpStatusCode.Forbidden, await customer.PostStatusAsync("/api/admin/categories", request));

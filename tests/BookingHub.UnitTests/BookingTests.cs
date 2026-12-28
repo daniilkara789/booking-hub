@@ -2,6 +2,7 @@ using System;
 using BookingHub.Domain.Entities;
 using BookingHub.Domain.Enums;
 using BookingHub.Domain.Exceptions;
+using BookingHub.Domain.Localization;
 using BookingHub.Domain.Scheduling;
 using Xunit;
 
@@ -64,8 +65,8 @@ namespace BookingHub.UnitTests
         public void SpecialistMustProvideTheService()
         {
             Guid organizationId = Guid.NewGuid();
-            var cardiologist = new Specialist(organizationId, Guid.NewGuid(), "Cardiologist", null);
-            var dentistService = new ServiceOffering(organizationId, Guid.NewGuid(), "Cleaning", null, 60, 100m);
+            var cardiologist = new Specialist(organizationId, Guid.NewGuid(), new LocalizedText("Cardiologist", null), null);
+            var dentistService = new ServiceOffering(organizationId, Guid.NewGuid(), new LocalizedText("Cleaning", null), null, 60, 100m);
 
             Assert.Throws<BusinessRuleException>(() => CreateBooking(cardiologist, dentistService));
         }
@@ -74,8 +75,8 @@ namespace BookingHub.UnitTests
         {
             Guid organizationId = Guid.NewGuid();
             Guid specializationId = Guid.NewGuid();
-            var specialist = new Specialist(organizationId, specializationId, "Barber", null);
-            var service = new ServiceOffering(organizationId, specializationId, "Haircut", null, 60, 100m);
+            var specialist = new Specialist(organizationId, specializationId, new LocalizedText("Barber", null), null);
+            var service = new ServiceOffering(organizationId, specializationId, new LocalizedText("Haircut", null), null, 60, 100m);
 
             return CreateBooking(specialist, service);
         }

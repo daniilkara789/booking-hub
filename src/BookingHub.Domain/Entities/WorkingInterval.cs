@@ -20,7 +20,7 @@ namespace BookingHub.Domain.Entities
         {
             if (startTime >= endTime)
             {
-                throw new BusinessRuleException("Working interval must end after it starts.");
+                throw new BusinessRuleException(ErrorCode.InvalidWorkingInterval);
             }
 
             DayOfWeek = dayOfWeek;

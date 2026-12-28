@@ -34,9 +34,16 @@ namespace BookingHub.IntegrationTests
             _httpClient = httpClient;
         }
 
-        public static ApiClient CreateAnonymous(ApiFactory factory)
+        public static ApiClient CreateAnonymous(ApiFactory factory, string? language = null)
         {
-            return new ApiClient(factory.CreateClient());
+            HttpClient httpClient = factory.CreateClient();
+
+            if (language is not null)
+            {
+                httpClient.DefaultRequestHeaders.Add("Accept-Language", language);
+            }
+
+            return new ApiClient(httpClient);
         }
 
         public static async Task<ApiClient> CreateCustomerAsync(ApiFactory factory)
@@ -64,11 +71,11 @@ namespace BookingHub.IntegrationTests
             return client;
         }
 
-        public async Task<T> GetAsync<T>(string url)
+        public async Task<T> GetAsync<T>(string url, HttpStatusCode expectedStatus = HttpStatusCode.OK)
         {
             using HttpResponseMessage response = await _httpClient.GetAsync(url);
 
-            return await ReadAsync<T>(response, HttpStatusCode.OK);
+            return await ReadAsync<T>(response, expectedStatus);
         }
 
         public async Task<T> PostAsync<T>(string url, object? body, HttpStatusCode expectedStatus)

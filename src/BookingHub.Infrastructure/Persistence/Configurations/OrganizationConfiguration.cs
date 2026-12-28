@@ -9,8 +9,8 @@ namespace BookingHub.Infrastructure.Persistence.Configurations
         public void Configure(EntityTypeBuilder<Organization> builder)
         {
             builder.Property(organization => organization.Id).ValueGeneratedNever();
-            builder.Property(organization => organization.Name).HasMaxLength(200);
-            builder.Property(organization => organization.Address).HasMaxLength(500);
+            builder.HasLocalizedText(organization => organization.Name, 200);
+            builder.HasLocalizedText(organization => organization.Address, 500);
             builder.Property(organization => organization.TimeZoneId).HasMaxLength(100);
             builder.Property(organization => organization.CurrencyCode).HasMaxLength(3);
             builder.HasOne(organization => organization.Category)

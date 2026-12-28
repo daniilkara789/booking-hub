@@ -35,15 +35,15 @@ namespace BookingHub.Infrastructure.Persistence
             }
             catch (DbUpdateConcurrencyException exception)
             {
-                throw new ConflictException("The record was changed by another request.", exception);
+                throw new ConflictException(ErrorCode.RecordChanged, exception);
             }
             catch (DbUpdateException exception) when (HasSqlState(exception, PostgresErrorCodes.ExclusionViolation))
             {
-                throw new ConflictException("The requested time is already taken.", exception);
+                throw new ConflictException(ErrorCode.TimeAlreadyTaken, exception);
             }
             catch (DbUpdateException exception) when (HasSqlState(exception, PostgresErrorCodes.UniqueViolation))
             {
-                throw new ConflictException("Such a record already exists.", exception);
+                throw new ConflictException(ErrorCode.RecordAlreadyExists, exception);
             }
         }
 

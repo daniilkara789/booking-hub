@@ -1,4 +1,5 @@
 using System;
+using BookingHub.Application.Localization;
 using BookingHub.Domain.Entities;
 using BookingHub.Domain.Enums;
 
@@ -29,12 +30,12 @@ namespace BookingHub.Application.Bookings
             return new BookingResponse
             {
                 Id = booking.Id,
-                OrganizationName = organization.Name,
-                Address = organization.Address,
+                OrganizationName = organization.Name.Localize(),
+                Address = organization.Address.Localize(),
                 SpecialistId = booking.SpecialistId,
-                SpecialistName = booking.Specialist.FullName,
+                SpecialistName = booking.Specialist.FullName.Localize(),
                 ServiceId = booking.ServiceId,
-                ServiceName = booking.Service.Name,
+                ServiceName = booking.Service.Name.Localize(),
                 CustomerName = booking.Customer.FullName,
                 StartsAt = TimeZoneInfo.ConvertTime(booking.StartsAt, timeZone),
                 EndsAt = TimeZoneInfo.ConvertTime(booking.EndsAt, timeZone),

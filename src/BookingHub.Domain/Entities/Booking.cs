@@ -40,7 +40,7 @@ namespace BookingHub.Domain.Entities
         {
             if (!specialist.CanProvide(service))
             {
-                throw new BusinessRuleException("The specialist does not provide this service.");
+                throw new BusinessRuleException(ErrorCode.ServiceNotProvided);
             }
 
             Id = Guid.CreateVersion7();
@@ -85,7 +85,7 @@ namespace BookingHub.Domain.Entities
 
             if (now < StartsAt)
             {
-                throw new BusinessRuleException("The visit has not started yet.");
+                throw new BusinessRuleException(ErrorCode.VisitNotStarted);
             }
 
             Status = BookingStatus.Completed;
@@ -97,16 +97,20 @@ namespace BookingHub.Domain.Entities
 
             if (changeDeadline.HasValue && StartsAt - now < changeDeadline.Value)
             {
-                throw new BusinessRuleException(
-                    $"The booking can be changed no later than {changeDeadline.Value.TotalMinutes} minutes before the visit.");
+                throw new BusinessRuleException(ErrorCode.ChangeDeadlinePassed, changeDeadline.Value.TotalMinutes);
             }
         }
 
         private void EnsureConfirmed()
         {
-            if (Status != BookingStatus.Confirmed)
+            if (Status == BookingStatus.Completed)
             {
-                throw new BusinessRuleException($"The booking is already {Status}.");
+                throw new BusinessRuleException(ErrorCode.BookingAlreadyCompleted);
+            }
+
+            if (Status == BookingStatus.Cancelled)
+            {
+                throw new BusinessRuleException(ErrorCode.BookingAlreadyCancelled);
             }
         }
     }

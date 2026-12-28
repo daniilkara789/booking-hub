@@ -4,6 +4,7 @@ using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
+using Microsoft.AspNetCore.Mvc.Infrastructure;
 
 namespace BookingHub.Api.Validation
 {
@@ -13,10 +14,12 @@ namespace BookingHub.Api.Validation
     public sealed class ValidationFilter : IAsyncActionFilter
     {
         private readonly IServiceProvider _serviceProvider;
+        private readonly ProblemDetailsFactory _problemDetailsFactory;
 
-        public ValidationFilter(IServiceProvider serviceProvider)
+        public ValidationFilter(IServiceProvider serviceProvider, ProblemDetailsFactory problemDetailsFactory)
         {
             _serviceProvider = serviceProvider;
+            _problemDetailsFactory = problemDetailsFactory;
         }
 
         public async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
@@ -41,7 +44,10 @@ namespace BookingHub.Api.Validation
 
                 if (!result.IsValid)
                 {
-                    context.Result = new BadRequestObjectResult(new ValidationProblemDetails(result.ToDictionary()));
+                    result.Errors.ForEach(
+                        error => context.ModelState.AddModelError(error.PropertyName, error.ErrorMessage));
+                    context.Result = new BadRequestObjectResult(
+                        _problemDetailsFactory.CreateValidationProblemDetails(context.HttpContext, context.ModelState));
 
                     return;
                 }

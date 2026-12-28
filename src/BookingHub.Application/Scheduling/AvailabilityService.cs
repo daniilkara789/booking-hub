@@ -34,16 +34,16 @@ namespace BookingHub.Application.Scheduling
                 .Include(candidate => candidate.Organization)
                 .ThenInclude(organization => organization.Category)
                 .SingleOrDefaultAsync(candidate => candidate.Id == specialistId, cancellationToken)
-                ?? throw new NotFoundException(nameof(Specialist), specialistId);
+                ?? throw new NotFoundException(ErrorCode.SpecialistNotFound, specialistId);
 
             ServiceOffering service = await _dbContext.Services
                 .AsNoTracking()
                 .SingleOrDefaultAsync(candidate => candidate.Id == serviceId, cancellationToken)
-                ?? throw new NotFoundException(nameof(ServiceOffering), serviceId);
+                ?? throw new NotFoundException(ErrorCode.ServiceNotFound, serviceId);
 
             if (!specialist.CanProvide(service))
             {
-                throw new BusinessRuleException("The specialist does not provide this service.");
+                throw new BusinessRuleException(ErrorCode.ServiceNotProvided);
             }
 
             var available = new List<SlotResponse>();
@@ -87,21 +87,21 @@ namespace BookingHub.Application.Scheduling
 
             if (index < 0)
             {
-                throw new BusinessRuleException("The requested time is not in the schedule of the specialist.");
+                throw new BusinessRuleException(ErrorCode.TimeNotInSchedule);
             }
 
             TimeRange requested = slots[index];
 
             if (!IsInsideWindow(requested, GetBookingWindow(specialist.Organization.Category)))
             {
-                throw new BusinessRuleException("The requested time is too soon or too far in the future.");
+                throw new BusinessRuleException(ErrorCode.TimeOutsideBookingWindow);
             }
 
             TimeRange[] busy = await GetBusyRangesAsync(specialist.Id, requested, ignoredBookingId, cancellationToken);
 
             if (busy.Length > 0)
             {
-                throw new ConflictException("The requested time is already taken.");
+                throw new ConflictException(ErrorCode.TimeAlreadyTaken);
             }
 
             return requested;

@@ -2,7 +2,10 @@
   {
     "category": {
       "code": "barbershop",
-      "name": "Барбершоп",
+      "name": {
+        "ru": "Барбершоп",
+        "en": "Barbershop"
+      },
       "slotStepMinutes": 30,
       "minLeadTimeMinutes": 60,
       "changeDeadlineMinutes": 120,
@@ -11,66 +14,120 @@
     "specializations": [
       {
         "code": "barber",
-        "name": "Барбер"
+        "name": {
+          "ru": "Барбер",
+          "en": "Barber"
+        }
       },
       {
         "code": "colorist",
-        "name": "Колорист"
+        "name": {
+          "ru": "Колорист",
+          "en": "Colorist"
+        }
       }
     ],
     "organizations": [
       {
-        "name": "Барбершоп «Бритва»",
-        "address": "Москва, ул. Примерная, 1",
+        "name": {
+          "ru": "Барбершоп «Бритва»",
+          "en": "Britva Barbershop"
+        },
+        "address": {
+          "ru": "Москва, ул. Примерная, 1",
+          "en": "1 Primernaya St., Moscow"
+        },
         "timeZoneId": "Europe/Moscow",
         "currencyCode": "RUB",
         "services": [
           {
             "specialization": "barber",
-            "name": "Мужская стрижка",
-            "description": "Консультация, стрижка, мытьё головы и укладка",
+            "name": {
+              "ru": "Мужская стрижка",
+              "en": "Men's haircut"
+            },
+            "description": {
+              "ru": "Консультация, стрижка, мытьё головы и укладка",
+              "en": "Consultation, haircut, wash and styling"
+            },
             "durationMinutes": 60,
             "price": 2200
           },
           {
             "specialization": "barber",
-            "name": "Стрижка машинкой",
-            "description": "Стрижка под одну или две насадки",
+            "name": {
+              "ru": "Стрижка машинкой",
+              "en": "Clipper cut"
+            },
+            "description": {
+              "ru": "Стрижка под одну или две насадки",
+              "en": "One or two guard lengths"
+            },
             "durationMinutes": 30,
             "price": 1300
           },
           {
             "specialization": "barber",
-            "name": "Моделирование бороды",
-            "description": "Коррекция формы и уход",
+            "name": {
+              "ru": "Моделирование бороды",
+              "en": "Beard shaping"
+            },
+            "description": {
+              "ru": "Коррекция формы и уход",
+              "en": "Trimming and care"
+            },
             "durationMinutes": 30,
             "price": 1400
           },
           {
             "specialization": "barber",
-            "name": "Стрижка и борода",
-            "description": "Комплекс: стрижка и моделирование бороды",
+            "name": {
+              "ru": "Стрижка и борода",
+              "en": "Haircut and beard"
+            },
+            "description": {
+              "ru": "Комплекс: стрижка и моделирование бороды",
+              "en": "Haircut combined with beard shaping"
+            },
             "durationMinutes": 90,
             "price": 3300
           },
           {
             "specialization": "barber",
-            "name": "Королевское бритьё",
-            "description": "Бритьё опасной бритвой с распариванием",
+            "name": {
+              "ru": "Королевское бритьё",
+              "en": "Royal shave"
+            },
+            "description": {
+              "ru": "Бритьё опасной бритвой с распариванием",
+              "en": "Straight razor shave with hot towels"
+            },
             "durationMinutes": 60,
             "price": 2000
           },
           {
             "specialization": "barber",
-            "name": "Детская стрижка",
-            "description": "Для детей до 12 лет",
+            "name": {
+              "ru": "Детская стрижка",
+              "en": "Children's haircut"
+            },
+            "description": {
+              "ru": "Для детей до 12 лет",
+              "en": "For children under 12"
+            },
             "durationMinutes": 45,
             "price": 1600
           },
           {
             "specialization": "colorist",
-            "name": "Камуфляж седины",
-            "description": "Тонирование волос или бороды",
+            "name": {
+              "ru": "Камуфляж седины",
+              "en": "Grey blending"
+            },
+            "description": {
+              "ru": "Тонирование волос или бороды",
+              "en": "Hair or beard toning"
+            },
             "durationMinutes": 45,
             "price": 1900
           }
@@ -78,8 +135,14 @@
         "specialists": [
           {
             "specialization": "barber",
-            "fullName": "Артём Волков",
-            "bio": "Классические и современные стрижки",
+            "fullName": {
+              "ru": "Артём Волков",
+              "en": "Artem Volkov"
+            },
+            "bio": {
+              "ru": "Классические и современные стрижки",
+              "en": "Classic and modern haircuts"
+            },
             "schedule": [
               {
                 "days": [
@@ -107,8 +170,14 @@
           },
           {
             "specialization": "barber",
-            "fullName": "Максим Орлов",
-            "bio": "Борода и бритьё опасной бритвой",
+            "fullName": {
+              "ru": "Максим Орлов",
+              "en": "Maksim Orlov"
+            },
+            "bio": {
+              "ru": "Борода и бритьё опасной бритвой",
+              "en": "Beards and straight razor shaves"
+            },
             "schedule": [
               {
                 "days": [
@@ -136,8 +205,14 @@
           },
           {
             "specialization": "colorist",
-            "fullName": "Кирилл Белов",
-            "bio": "Тонирование и камуфляж седины",
+            "fullName": {
+              "ru": "Кирилл Белов",
+              "en": "Kirill Belov"
+            },
+            "bio": {
+              "ru": "Тонирование и камуфляж седины",
+              "en": "Toning and grey blending"
+            },
             "schedule": [
               {
                 "days": [
@@ -157,7 +232,10 @@
   {
     "category": {
       "code": "private-clinic",
-      "name": "Частная клиника",
+      "name": {
+        "ru": "Частная клиника",
+        "en": "Private clinic"
+      },
       "slotStepMinutes": 15,
       "minLeadTimeMinutes": 120,
       "changeDeadlineMinutes": 1440,
@@ -166,120 +244,207 @@
     "specializations": [
       {
         "code": "therapist",
-        "name": "Терапевт"
+        "name": {
+          "ru": "Терапевт",
+          "en": "General practitioner"
+        }
       },
       {
         "code": "cardiologist",
-        "name": "Кардиолог"
+        "name": {
+          "ru": "Кардиолог",
+          "en": "Cardiologist"
+        }
       },
       {
         "code": "neurologist",
-        "name": "Невролог"
+        "name": {
+          "ru": "Невролог",
+          "en": "Neurologist"
+        }
       },
       {
         "code": "dermatologist",
-        "name": "Дерматолог"
+        "name": {
+          "ru": "Дерматолог",
+          "en": "Dermatologist"
+        }
       },
       {
         "code": "ophthalmologist",
-        "name": "Офтальмолог"
+        "name": {
+          "ru": "Офтальмолог",
+          "en": "Ophthalmologist"
+        }
       },
       {
         "code": "dentist",
-        "name": "Стоматолог"
+        "name": {
+          "ru": "Стоматолог",
+          "en": "Dentist"
+        }
       },
       {
         "code": "pediatrician",
-        "name": "Педиатр"
+        "name": {
+          "ru": "Педиатр",
+          "en": "Pediatrician"
+        }
       }
     ],
     "organizations": [
       {
-        "name": "Клиника «Здоровье»",
-        "address": "Москва, ул. Примерная, 10",
+        "name": {
+          "ru": "Клиника «Здоровье»",
+          "en": "Zdorovye Clinic"
+        },
+        "address": {
+          "ru": "Москва, ул. Примерная, 10",
+          "en": "10 Primernaya St., Moscow"
+        },
         "timeZoneId": "Europe/Moscow",
         "currencyCode": "RUB",
         "services": [
           {
             "specialization": "therapist",
-            "name": "Первичный приём терапевта",
-            "description": "Осмотр, сбор анамнеза, план обследования",
+            "name": {
+              "ru": "Первичный приём терапевта",
+              "en": "General practitioner: first visit"
+            },
+            "description": {
+              "ru": "Осмотр, сбор анамнеза, план обследования",
+              "en": "Examination, medical history and test plan"
+            },
             "durationMinutes": 30,
             "price": 2500
           },
           {
             "specialization": "therapist",
-            "name": "Повторный приём терапевта",
+            "name": {
+              "ru": "Повторный приём терапевта",
+              "en": "General practitioner: follow-up visit"
+            },
             "description": null,
             "durationMinutes": 15,
             "price": 1800
           },
           {
             "specialization": "cardiologist",
-            "name": "Приём кардиолога",
-            "description": "Консультация с расшифровкой ЭКГ",
+            "name": {
+              "ru": "Приём кардиолога",
+              "en": "Cardiologist consultation"
+            },
+            "description": {
+              "ru": "Консультация с расшифровкой ЭКГ",
+              "en": "Consultation with ECG interpretation"
+            },
             "durationMinutes": 45,
             "price": 3800
           },
           {
             "specialization": "cardiologist",
-            "name": "ЭхоКГ",
-            "description": "Ультразвуковое исследование сердца",
+            "name": {
+              "ru": "ЭхоКГ",
+              "en": "Echocardiography"
+            },
+            "description": {
+              "ru": "Ультразвуковое исследование сердца",
+              "en": "Ultrasound examination of the heart"
+            },
             "durationMinutes": 30,
             "price": 4200
           },
           {
             "specialization": "neurologist",
-            "name": "Приём невролога",
+            "name": {
+              "ru": "Приём невролога",
+              "en": "Neurologist consultation"
+            },
             "description": null,
             "durationMinutes": 45,
             "price": 3500
           },
           {
             "specialization": "dermatologist",
-            "name": "Приём дерматолога",
+            "name": {
+              "ru": "Приём дерматолога",
+              "en": "Dermatologist consultation"
+            },
             "description": null,
             "durationMinutes": 30,
             "price": 3000
           },
           {
             "specialization": "dermatologist",
-            "name": "Дерматоскопия",
-            "description": "Осмотр новообразований кожи",
+            "name": {
+              "ru": "Дерматоскопия",
+              "en": "Dermatoscopy"
+            },
+            "description": {
+              "ru": "Осмотр новообразований кожи",
+              "en": "Examination of skin lesions"
+            },
             "durationMinutes": 15,
             "price": 1500
           },
           {
             "specialization": "ophthalmologist",
-            "name": "Приём офтальмолога",
-            "description": "Проверка зрения и осмотр глазного дна",
+            "name": {
+              "ru": "Приём офтальмолога",
+              "en": "Ophthalmologist consultation"
+            },
+            "description": {
+              "ru": "Проверка зрения и осмотр глазного дна",
+              "en": "Vision test and fundus examination"
+            },
             "durationMinutes": 30,
             "price": 2900
           },
           {
             "specialization": "dentist",
-            "name": "Осмотр стоматолога",
-            "description": "Осмотр и план лечения",
+            "name": {
+              "ru": "Осмотр стоматолога",
+              "en": "Dental check-up"
+            },
+            "description": {
+              "ru": "Осмотр и план лечения",
+              "en": "Examination and treatment plan"
+            },
             "durationMinutes": 30,
             "price": 1500
           },
           {
             "specialization": "dentist",
-            "name": "Лечение кариеса",
-            "description": "Один зуб, с анестезией",
+            "name": {
+              "ru": "Лечение кариеса",
+              "en": "Cavity treatment"
+            },
+            "description": {
+              "ru": "Один зуб, с анестезией",
+              "en": "One tooth, with anaesthesia"
+            },
             "durationMinutes": 60,
             "price": 6500
           },
           {
             "specialization": "dentist",
-            "name": "Профессиональная гигиена",
-            "description": "Ультразвук и полировка",
+            "name": {
+              "ru": "Профессиональная гигиена",
+              "en": "Professional cleaning"
+            },
+            "description": {
+              "ru": "Ультразвук и полировка",
+              "en": "Ultrasonic cleaning and polishing"
+            },
             "durationMinutes": 60,
             "price": 5500
           },
           {
             "specialization": "pediatrician",
-            "name": "Приём педиатра",
+            "name": {
+              "ru": "Приём педиатра",
+              "en": "Pediatrician consultation"
+            },
             "description": null,
             "durationMinutes": 30,
             "price": 2700
@@ -288,8 +453,14 @@
         "specialists": [
           {
             "specialization": "therapist",
-            "fullName": "Анна Смирнова",
-            "bio": "Врач-терапевт",
+            "fullName": {
+              "ru": "Анна Смирнова",
+              "en": "Anna Smirnova"
+            },
+            "bio": {
+              "ru": "Врач-терапевт",
+              "en": "General practitioner"
+            },
             "schedule": [
               {
                 "days": [
@@ -317,8 +488,14 @@
           },
           {
             "specialization": "cardiologist",
-            "fullName": "Игорь Лебедев",
-            "bio": "Врач-кардиолог",
+            "fullName": {
+              "ru": "Игорь Лебедев",
+              "en": "Igor Lebedev"
+            },
+            "bio": {
+              "ru": "Врач-кардиолог",
+              "en": "Cardiologist"
+            },
             "schedule": [
               {
                 "days": [
@@ -333,8 +510,14 @@
           },
           {
             "specialization": "neurologist",
-            "fullName": "Мария Козлова",
-            "bio": "Врач-невролог",
+            "fullName": {
+              "ru": "Мария Козлова",
+              "en": "Maria Kozlova"
+            },
+            "bio": {
+              "ru": "Врач-невролог",
+              "en": "Neurologist"
+            },
             "schedule": [
               {
                 "days": [
@@ -349,8 +532,14 @@
           },
           {
             "specialization": "dermatologist",
-            "fullName": "Елена Новикова",
-            "bio": "Врач-дерматолог",
+            "fullName": {
+              "ru": "Елена Новикова",
+              "en": "Elena Novikova"
+            },
+            "bio": {
+              "ru": "Врач-дерматолог",
+              "en": "Dermatologist"
+            },
             "schedule": [
               {
                 "days": [
@@ -365,8 +554,14 @@
           },
           {
             "specialization": "ophthalmologist",
-            "fullName": "Павел Морозов",
-            "bio": "Врач-офтальмолог",
+            "fullName": {
+              "ru": "Павел Морозов",
+              "en": "Pavel Morozov"
+            },
+            "bio": {
+              "ru": "Врач-офтальмолог",
+              "en": "Ophthalmologist"
+            },
             "schedule": [
               {
                 "days": [
@@ -381,8 +576,14 @@
           },
           {
             "specialization": "dentist",
-            "fullName": "Сергей Павлов",
-            "bio": "Врач-стоматолог, терапевт",
+            "fullName": {
+              "ru": "Сергей Павлов",
+              "en": "Sergey Pavlov"
+            },
+            "bio": {
+              "ru": "Врач-стоматолог, терапевт",
+              "en": "Restorative dentist"
+            },
             "schedule": [
               {
                 "days": [
@@ -410,8 +611,14 @@
           },
           {
             "specialization": "dentist",
-            "fullName": "Ольга Фёдорова",
-            "bio": "Врач-стоматолог, гигиенист",
+            "fullName": {
+              "ru": "Ольга Фёдорова",
+              "en": "Olga Fedorova"
+            },
+            "bio": {
+              "ru": "Врач-стоматолог, гигиенист",
+              "en": "Dentist and dental hygienist"
+            },
             "schedule": [
               {
                 "days": [
@@ -426,8 +633,14 @@
           },
           {
             "specialization": "pediatrician",
-            "fullName": "Наталья Соколова",
-            "bio": "Врач-педиатр",
+            "fullName": {
+              "ru": "Наталья Соколова",
+              "en": "Natalia Sokolova"
+            },
+            "bio": {
+              "ru": "Врач-педиатр",
+              "en": "Pediatrician"
+            },
             "schedule": [
               {
                 "days": [

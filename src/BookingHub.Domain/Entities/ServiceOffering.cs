@@ -1,4 +1,5 @@
 using System;
+using BookingHub.Domain.Localization;
 
 namespace BookingHub.Domain.Entities
 {
@@ -12,8 +13,8 @@ namespace BookingHub.Domain.Entities
         public Organization Organization { get; private set; } = null!;
         public Guid SpecializationId { get; private set; }
         public Specialization Specialization { get; private set; } = null!;
-        public string Name { get; private set; } = string.Empty;
-        public string? Description { get; private set; }
+        public LocalizedText Name { get; private set; } = null!;
+        public LocalizedText? Description { get; private set; }
         public int DurationMinutes { get; private set; }
         public decimal Price { get; private set; }
 
@@ -24,8 +25,8 @@ namespace BookingHub.Domain.Entities
         public ServiceOffering(
             Guid organizationId,
             Guid specializationId,
-            string name,
-            string? description,
+            LocalizedText name,
+            LocalizedText? description,
             int durationMinutes,
             decimal price)
         {

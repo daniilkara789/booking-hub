@@ -110,7 +110,7 @@ namespace BookingHub.Infrastructure.Seeding
             CreateCategoryRequest source = seed.Category;
             var category = new ServiceCategory(
                 source.Code,
-                source.Name,
+                source.Name.ToText(),
                 source.SlotStepMinutes,
                 source.MinLeadTimeMinutes,
                 source.ChangeDeadlineMinutes,
@@ -118,7 +118,7 @@ namespace BookingHub.Infrastructure.Seeding
 
             Dictionary<string, Specialization> specializations = seed.Specializations.ToDictionary(
                 specialization => specialization.Code,
-                specialization => new Specialization(category.Id, specialization.Code, specialization.Name));
+                specialization => new Specialization(category.Id, specialization.Code, specialization.Name.ToText()));
 
             _dbContext.Categories.Add(category);
             _dbContext.Specializations.AddRange(specializations.Values);
@@ -134,14 +134,19 @@ namespace BookingHub.Infrastructure.Seeding
             Dictionary<string, Specialization> specializations,
             OrganizationSeed seed)
         {
-            var organization = new Organization(category.Id, seed.Name, seed.Address, seed.TimeZoneId, seed.CurrencyCode);
+            var organization = new Organization(
+                category.Id,
+                seed.Name.ToText(),
+                seed.Address.ToText(),
+                seed.TimeZoneId,
+                seed.CurrencyCode);
             _dbContext.Organizations.Add(organization);
 
             _dbContext.Services.AddRange(seed.Services.Select(service => new ServiceOffering(
                 organization.Id,
                 specializations[service.Specialization].Id,
-                service.Name,
-                service.Description,
+                service.Name.ToText(),
+                service.Description?.ToText(),
                 service.DurationMinutes,
                 service.Price)));
 
@@ -151,8 +156,8 @@ namespace BookingHub.Infrastructure.Seeding
                 var specialist = new Specialist(
                     organization.Id,
                     specializations[source.Specialization].Id,
-                    source.FullName,
-                    source.Bio);
+                    source.FullName.ToText(),
+                    source.Bio?.ToText());
 
                 specialist.SetWorkingHours(source.Schedule.SelectMany(schedule => schedule.Days.Select(
                     day => new WorkingInterval(day, schedule.StartTime, schedule.EndTime))));

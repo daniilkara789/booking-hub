@@ -27,7 +27,7 @@ namespace BookingHub.Application.Auth
 
             if (await _dbContext.Users.AnyAsync(user => user.Email == email, cancellationToken))
             {
-                throw new ConflictException("A user with this email already exists.");
+                throw new ConflictException(ErrorCode.EmailAlreadyRegistered);
             }
 
             var newUser = new User(

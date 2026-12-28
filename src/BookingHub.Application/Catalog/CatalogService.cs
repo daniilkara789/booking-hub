@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using BookingHub.Application.Common;
+using BookingHub.Application.Localization;
 using BookingHub.Domain.Entities;
 using BookingHub.Domain.Exceptions;
 using Microsoft.EntityFrameworkCore;
@@ -21,49 +22,57 @@ namespace BookingHub.Application.Catalog
 
         public async Task<IReadOnlyList<CategoryResponse>> GetCategoriesAsync(CancellationToken cancellationToken)
         {
-            return await _dbContext.Categories
+            List<ServiceCategory> categories = await _dbContext.Categories
                 .AsNoTracking()
-                .OrderBy(category => category.Name)
+                .Include(category => category.Specializations)
+                .ToListAsync(cancellationToken);
+
+            return categories
                 .Select(category => new CategoryResponse
                 {
                     Id = category.Id,
                     Code = category.Code,
-                    Name = category.Name,
+                    Name = category.Name.Localize(),
                     SlotStepMinutes = category.SlotStepMinutes,
                     MinLeadTimeMinutes = category.MinLeadTimeMinutes,
                     ChangeDeadlineMinutes = category.ChangeDeadlineMinutes,
                     MaxAdvanceDays = category.MaxAdvanceDays,
                     Specializations = category.Specializations
-                        .OrderBy(specialization => specialization.Name)
                         .Select(specialization => new SpecializationResponse
                         {
                             Id = specialization.Id,
                             Code = specialization.Code,
-                            Name = specialization.Name
+                            Name = specialization.Name.Localize()
                         })
+                        .OrderBy(specialization => specialization.Name, StringComparer.CurrentCulture)
                         .ToList()
                 })
-                .ToListAsync(cancellationToken);
+                .OrderBy(category => category.Name, StringComparer.CurrentCulture)
+                .ToList();
         }
 
         public async Task<IReadOnlyList<OrganizationResponse>> GetOrganizationsAsync(
             string? categoryCode,
             CancellationToken cancellationToken)
         {
-            return await _dbContext.Organizations
+            List<Organization> organizations = await _dbContext.Organizations
                 .AsNoTracking()
+                .Include(organization => organization.Category)
                 .Where(organization => categoryCode == null || organization.Category.Code == categoryCode)
-                .OrderBy(organization => organization.Name)
+                .ToListAsync(cancellationToken);
+
+            return organizations
                 .Select(organization => new OrganizationResponse
                 {
                     Id = organization.Id,
                     CategoryCode = organization.Category.Code,
-                    Name = organization.Name,
-                    Address = organization.Address,
+                    Name = organization.Name.Localize(),
+                    Address = organization.Address.Localize(),
                     TimeZoneId = organization.TimeZoneId,
                     CurrencyCode = organization.CurrencyCode
                 })
-                .ToListAsync(cancellationToken);
+                .OrderBy(organization => organization.Name, StringComparer.CurrentCulture)
+                .ToList();
         }
 
         public async Task<IReadOnlyList<ServiceResponse>> GetServicesAsync(
@@ -73,22 +82,27 @@ namespace BookingHub.Application.Catalog
         {
             await EnsureOrganizationExistsAsync(organizationId, cancellationToken);
 
-            return await _dbContext.Services
+            List<ServiceOffering> services = await _dbContext.Services
                 .AsNoTracking()
+                .Include(service => service.Organization)
+                .Include(service => service.Specialization)
                 .Where(service => service.OrganizationId == organizationId)
                 .Where(service => specializationCode == null || service.Specialization.Code == specializationCode)
-                .OrderBy(service => service.Name)
+                .ToListAsync(cancellationToken);
+
+            return services
                 .Select(service => new ServiceResponse
                 {
                     Id = service.Id,
-                    Name = service.Name,
-                    Description = service.Description,
+                    Name = service.Name.Localize(),
+                    Description = service.Description?.Localize(),
                     SpecializationCode = service.Specialization.Code,
                     DurationMinutes = service.DurationMinutes,
                     Price = service.Price,
                     CurrencyCode = service.Organization.CurrencyCode
                 })
-                .ToListAsync(cancellationToken);
+                .OrderBy(service => service.Name, StringComparer.CurrentCulture)
+                .ToList();
         }
 
         public async Task<IReadOnlyList<SpecialistResponse>> GetSpecialistsAsync(
@@ -98,27 +112,31 @@ namespace BookingHub.Application.Catalog
         {
             await EnsureOrganizationExistsAsync(organizationId, cancellationToken);
 
-            return await _dbContext.Specialists
+            List<Specialist> specialists = await _dbContext.Specialists
                 .AsNoTracking()
+                .Include(specialist => specialist.Specialization)
                 .Where(specialist => specialist.OrganizationId == organizationId)
                 .Where(specialist => specializationCode == null || specialist.Specialization.Code == specializationCode)
-                .OrderBy(specialist => specialist.FullName)
+                .ToListAsync(cancellationToken);
+
+            return specialists
                 .Select(specialist => new SpecialistResponse
                 {
                     Id = specialist.Id,
-                    FullName = specialist.FullName,
-                    Bio = specialist.Bio,
+                    FullName = specialist.FullName.Localize(),
+                    Bio = specialist.Bio?.Localize(),
                     SpecializationCode = specialist.Specialization.Code,
-                    SpecializationName = specialist.Specialization.Name
+                    SpecializationName = specialist.Specialization.Name.Localize()
                 })
-                .ToListAsync(cancellationToken);
+                .OrderBy(specialist => specialist.FullName, StringComparer.CurrentCulture)
+                .ToList();
         }
 
         private async Task EnsureOrganizationExistsAsync(Guid organizationId, CancellationToken cancellationToken)
         {
             if (!await _dbContext.Organizations.AnyAsync(organization => organization.Id == organizationId, cancellationToken))
             {
-                throw new NotFoundException(nameof(Organization), organizationId);
+                throw new NotFoundException(ErrorCode.OrganizationNotFound, organizationId);
             }
         }
     }

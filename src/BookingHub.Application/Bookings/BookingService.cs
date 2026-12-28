@@ -37,11 +37,11 @@ namespace BookingHub.Application.Bookings
                 .Include(candidate => candidate.Organization)
                 .ThenInclude(organization => organization.Category)
                 .SingleOrDefaultAsync(candidate => candidate.Id == request.SpecialistId, cancellationToken)
-                ?? throw new NotFoundException(nameof(Specialist), request.SpecialistId);
+                ?? throw new NotFoundException(ErrorCode.SpecialistNotFound, request.SpecialistId);
 
             ServiceOffering service = await _dbContext.Services
                 .SingleOrDefaultAsync(candidate => candidate.Id == request.ServiceId, cancellationToken)
-                ?? throw new NotFoundException(nameof(ServiceOffering), request.ServiceId);
+                ?? throw new NotFoundException(ErrorCode.ServiceNotFound, request.ServiceId);
 
             TimeRange slot = await _availabilityService.GetSlotForBookingAsync(
                 specialist,
@@ -161,7 +161,7 @@ namespace BookingHub.Application.Bookings
         {
             return await GetVisibleBookings()
                 .SingleOrDefaultAsync(booking => booking.Id == bookingId, cancellationToken)
-                ?? throw new NotFoundException(nameof(Booking), bookingId);
+                ?? throw new NotFoundException(ErrorCode.BookingNotFound, bookingId);
         }
 
         private IQueryable<Booking> GetVisibleBookings()

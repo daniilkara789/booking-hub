@@ -3,6 +3,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using BookingHub.Api.Auth;
 using BookingHub.Api.Errors;
+using BookingHub.Api.Localization;
 using BookingHub.Api.OpenApi;
 using BookingHub.Api.Validation;
 using BookingHub.Application;
@@ -44,14 +45,21 @@ namespace BookingHub.Api
                 .AddControllers(options => options.Filters.Add<ValidationFilter>())
                 .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
-            builder.Services.AddProblemDetails();
+            builder.Services.AddProblemDetails(
+                options => options.CustomizeProblemDetails = ProblemDetailsLocalizer.LocalizeTitle);
             builder.Services.AddExceptionHandler<DomainExceptionHandler>();
-            builder.Services.AddOpenApi(options => options.AddDocumentTransformer<BearerSecurityTransformer>());
+            builder.Services.AddOpenApi(options =>
+            {
+                options.AddDocumentTransformer<BearerSecurityTransformer>();
+                options.AddOperationTransformer<LanguageHeaderTransformer>();
+            });
             builder.Services.AddHealthChecks().AddDbContextCheck<BookingDbContext>();
         }
 
         private static void ConfigurePipeline(WebApplication app)
         {
+            // goes first, so that the error responses are localized too
+            app.UseApiLocalization();
             app.UseExceptionHandler();
             app.UseStatusCodePages();
 

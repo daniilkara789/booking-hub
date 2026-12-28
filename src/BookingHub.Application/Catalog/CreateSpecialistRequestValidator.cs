@@ -1,3 +1,4 @@
+using BookingHub.Application.Localization;
 using FluentValidation;
 
 namespace BookingHub.Application.Catalog
@@ -7,8 +8,10 @@ namespace BookingHub.Application.Catalog
         public CreateSpecialistRequestValidator()
         {
             RuleFor(request => request.SpecializationId).NotEmpty();
-            RuleFor(request => request.FullName).NotEmpty().MaximumLength(200);
-            RuleFor(request => request.Bio).MaximumLength(1000);
+            RuleFor(request => request.FullName).NotNull().SetValidator(new LocalizedTextValidator(200));
+            RuleFor(request => request.Bio!)
+                .SetValidator(new LocalizedTextValidator(1000))
+                .When(request => request.Bio is not null);
         }
     }
 }

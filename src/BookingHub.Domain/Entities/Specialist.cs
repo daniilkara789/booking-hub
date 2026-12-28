@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using BookingHub.Domain.Localization;
 
 namespace BookingHub.Domain.Entities
 {
@@ -10,15 +11,15 @@ namespace BookingHub.Domain.Entities
         public Organization Organization { get; private set; } = null!;
         public Guid SpecializationId { get; private set; }
         public Specialization Specialization { get; private set; } = null!;
-        public string FullName { get; private set; } = string.Empty;
-        public string? Bio { get; private set; }
+        public LocalizedText FullName { get; private set; } = null!;
+        public LocalizedText? Bio { get; private set; }
         public List<WorkingInterval> WorkingHours { get; private set; } = new List<WorkingInterval>();
 
         private Specialist()
         {
         }
 
-        public Specialist(Guid organizationId, Guid specializationId, string fullName, string? bio)
+        public Specialist(Guid organizationId, Guid specializationId, LocalizedText fullName, LocalizedText? bio)
         {
             Id = Guid.CreateVersion7();
             OrganizationId = organizationId;

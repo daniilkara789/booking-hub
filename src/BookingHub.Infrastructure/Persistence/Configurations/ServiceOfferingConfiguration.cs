@@ -9,8 +9,8 @@ namespace BookingHub.Infrastructure.Persistence.Configurations
         public void Configure(EntityTypeBuilder<ServiceOffering> builder)
         {
             builder.Property(service => service.Id).ValueGeneratedNever();
-            builder.Property(service => service.Name).HasMaxLength(200);
-            builder.Property(service => service.Description).HasMaxLength(1000);
+            builder.HasLocalizedText(service => service.Name, 200);
+            builder.HasLocalizedText(service => service.Description, 1000);
             builder.Property(service => service.Price).HasPrecision(10, 2);
             builder.HasOne(service => service.Organization)
                 .WithMany()

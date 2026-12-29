@@ -1,3 +1,4 @@
+using BookingHub.Contracts.Auth;
 using FluentValidation;
 
 namespace BookingHub.Application.Auth

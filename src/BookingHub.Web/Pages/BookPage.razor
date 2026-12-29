@@ -1,0 +1,134 @@
+@page "/book"
+@attribute [Authorize(Roles = nameof(UserRole.Customer))]
+@inherits ApiComponentBase
+
+<PageTitle>@L["NavBook"] - BookingHub</PageTitle>
+<h1>@L["BookTitle"]</h1>
+
+@if (_created is not null)
+{
+    <section class="card done" role="status">
+        <h2>@L["BookedTitle"]</h2>
+        <p><b>@_created.StartsAt.ToString("d MMMM, dddd, HH:mm")</b></p>
+        <p>@_created.ServiceName, @_created.SpecialistName</p>
+        <p class="hint">@_created.OrganizationName, @_created.Address</p>
+        <div class="row">
+            <a class="button" href="my-bookings">@L["NavMyBookings"]</a>
+            <button type="button" class="ghost" @onclick="StartOverAsync">@L["BookAnother"]</button>
+        </div>
+    </section>
+}
+else
+{
+    <section>
+        <h2>@L["ChooseCategory"]</h2>
+        <div class="options">
+            @foreach (CategoryResponse category in _categories)
+            {
+                <button type="button" class="option" aria-pressed="@(category == _category ? "true" : "false")" @onclick="() => SelectCategoryAsync(category)">
+                    <b>@category.Name</b>
+                    <small>@string.Join(", ", category.Specializations.Select(item => item.Name.ToLower()))</small>
+                </button>
+            }
+        </div>
+    </section>
+
+    @if (_category is not null)
+    {
+        <section>
+            <h2>@L["ChooseOrganization"]</h2>
+            @if (_organizations.Count == 0 && !_isBusy)
+            {
+                <p class="hint">@L["NoOrganizations"]</p>
+            }
+            <div class="options">
+                @foreach (OrganizationResponse organization in _organizations)
+                {
+                    <button type="button" class="option" aria-pressed="@(organization == _organization ? "true" : "false")" @onclick="() => SelectOrganizationAsync(organization)">
+                        <b>@organization.Name</b>
+                        <small>@organization.Address</small>
+                    </button>
+                }
+            </div>
+        </section>
+    }
+
+    @if (_organization is not null)
+    {
+        <section>
+            <h2>@L["ChooseService"]</h2>
+            <div class="chips">
+                <button type="button" class="chip" aria-pressed="@(_specialization is null ? "true" : "false")" @onclick="() => SelectSpecialization(null)">@L["All"]</button>
+                @foreach (SpecializationResponse specialization in AvailableSpecializations)
+                {
+                    <button type="button" class="chip" aria-pressed="@(specialization == _specialization ? "true" : "false")" @onclick="() => SelectSpecialization(specialization)">@specialization.Name</button>
+                }
+            </div>
+            @if (_services.Count == 0 && !_isBusy)
+            {
+                <p class="hint">@L["NoServices"]</p>
+            }
+            <div class="options">
+                @foreach (ServiceResponse service in VisibleServices)
+                {
+                    <button type="button" class="option" aria-pressed="@(service == _service ? "true" : "false")" @onclick="() => SelectService(service)">
+                        <b>@service.Name</b>
+                        @if (service.Description is not null)
+                        {
+                            <small>@service.Description</small>
+                        }
+                        <span class="price">@PriceFormatter.Format(service.Price, service.CurrencyCode) <small>@L["Minutes", service.DurationMinutes]</small></span>
+                    </button>
+                }
+            </div>
+        </section>
+    }
+
+    @if (_service is not null)
+    {
+        <section>
+            <h2>@L["ChooseSpecialist"]</h2>
+            @if (!SuitableSpecialists.Any())
+            {
+                <p class="hint">@L["NoSpecialists"]</p>
+            }
+            <div class="options">
+                @foreach (SpecialistResponse specialist in SuitableSpecialists)
+                {
+                    <button type="button" class="option" aria-pressed="@(specialist == _specialist ? "true" : "false")" @onclick="() => SelectSpecialist(specialist)">
+                        <b>@specialist.FullName</b>
+                        <small>@(specialist.Bio ?? specialist.SpecializationName)</small>
+                    </button>
+                }
+            </div>
+        </section>
+    }
+
+    @if (_service is not null && _specialist is not null)
+    {
+        <section>
+            <h2>@L["ChooseTime"]</h2>
+            <SlotPicker @key="_slotPickerKey" SpecialistId="_specialist.Id" ServiceId="_service.Id" MaxAdvanceDays="_category!.MaxAdvanceDays" @bind-Selected="_startsAt" />
+        </section>
+    }
+
+    @if (_startsAt is not null)
+    {
+        <section class="card summary">
+            <h2>@L["CheckBooking"]</h2>
+            <p><b>@_startsAt.Value.ToString("d MMMM, dddd, HH:mm")</b></p>
+            <p>@_service!.Name, @_specialist!.FullName</p>
+            <p class="hint">@_organization!.Name, @_organization.Address</p>
+            <label>
+                <span>@L["Comment"] <small>@L["Optional"]</small></span>
+                <textarea id="comment" @bind="_comment" maxlength="1000" rows="2"></textarea>
+            </label>
+            <div class="row">
+                <button type="button" disabled="@_isBusy" @onclick="BookAsync">@L["Book"]</button>
+                <b>@PriceFormatter.Format(_service.Price, _service.CurrencyCode)</b>
+            </div>
+        </section>
+    }
+}
+
+<ErrorMessage Message="@_error" />

@@ -1,0 +1,9 @@
+@inherits ApiComponentBase
+
+<form class="card" @onsubmit="CreateAsync">
+    <SpecializationSelect Id="specialist-specialization" Specializations="Specializations" @bind-Value="_specializationId" />
+    <LocalizedInput Label="@L["FullName"]" Value="_fullName" />
+    <LocalizedInput Label="@L["Bio"]" Value="_bio" Required="false" MaxLength="1000" />
+    <ErrorMessage Message="@_error" />
+    <button type="submit" disabled="@_isBusy">@L["Add"]</button>
+</form>

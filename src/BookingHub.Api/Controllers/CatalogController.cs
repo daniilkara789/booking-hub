@@ -4,6 +4,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using BookingHub.Application.Catalog;
 using BookingHub.Application.Scheduling;
+using BookingHub.Contracts.Catalog;
+using BookingHub.Contracts.Scheduling;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BookingHub.Api.Controllers

@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using BookingHub.Application.Common;
 using BookingHub.Application.Localization;
+using BookingHub.Contracts.Catalog;
 using BookingHub.Domain.Entities;
 using BookingHub.Domain.Exceptions;
 using Microsoft.EntityFrameworkCore;

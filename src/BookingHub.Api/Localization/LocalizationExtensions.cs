@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using BookingHub.Application.Localization;
+using BookingHub.Contracts.Localization;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Localization;
 

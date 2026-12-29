@@ -1,0 +1,80 @@
+@page "/admin/organizations/{OrganizationId:guid}"
+@attribute [Authorize(Roles = nameof(UserRole.Administrator))]
+@inherits ApiComponentBase
+
+<a class="back" href="admin/organizations">@L["NavOrganizations"]</a>
+
+@if (_organization is not null && _category is not null)
+{
+    <PageTitle>@_organization.Name - BookingHub</PageTitle>
+    <h1>@_organization.Name</h1>
+    <p class="hint">@_category.Name, @_organization.Address, @_organization.TimeZoneId</p>
+
+    @if (_category.Specializations.Count == 0)
+    {
+        <p class="error">@L["NoSpecializations"] <a href="admin/categories">@L["NavCategories"]</a></p>
+    }
+
+    <section>
+        <div class="heading">
+            <h2>@L["Services"]</h2>
+            <button type="button" class="secondary" @onclick="() => _isServiceFormOpen = !_isServiceFormOpen">@L[_isServiceFormOpen ? "CloseForm" : "AddService"]</button>
+        </div>
+        @if (_isServiceFormOpen)
+        {
+            <ServiceForm OrganizationId="OrganizationId" CurrencyCode="@_organization.CurrencyCode" Specializations="_category.Specializations" OnCreated="ReloadServicesAsync" />
+        }
+        @if (_services.Count == 0)
+        {
+            <p class="hint">@L["NoServices"]</p>
+        }
+        <ul class="list">
+            @foreach (ServiceResponse service in _services)
+            {
+                <li>
+                    <span><b>@service.Name</b><small>@GetSpecializationName(service.SpecializationCode)</small></span>
+                    <span>@L["Minutes", service.DurationMinutes]</span>
+                    <b>@PriceFormatter.Format(service.Price, service.CurrencyCode)</b>
+                </li>
+            }
+        </ul>
+    </section>
+
+    <section>
+        <div class="heading">
+            <h2>@L["Specialists"]</h2>
+            <button type="button" class="secondary" @onclick="() => _isSpecialistFormOpen = !_isSpecialistFormOpen">@L[_isSpecialistFormOpen ? "CloseForm" : "AddSpecialist"]</button>
+        </div>
+        @if (_isSpecialistFormOpen)
+        {
+            <SpecialistForm OrganizationId="OrganizationId" Specializations="_category.Specializations" OnCreated="ReloadSpecialistsAsync" />
+        }
+        @if (_specialists.Count == 0)
+        {
+            <p class="hint">@L["NoSpecialists"]</p>
+        }
+        <ul class="list">
+            @foreach (SpecialistResponse specialist in _specialists)
+            {
+                <li @key="specialist.Id">
+                    <span><b>@specialist.FullName</b><small>@specialist.SpecializationName</small></span>
+                    <button type="button" class="ghost" aria-expanded="@(_scheduleOf == specialist.Id ? "true" : "false")" @onclick="() => ToggleSchedule(specialist.Id)">@L["Schedule"]</button>
+                    @if (_scheduleOf == specialist.Id)
+                    {
+                        <WorkingHoursEditor SpecialistId="specialist.Id" />
+                    }
+                </li>
+            }
+        </ul>
+    </section>
+}
+else if (_isBusy)
+{
+    <p class="hint">@L["Loading"]</p>
+}
+else if (_error is null)
+{
+    <p class="empty">@L["OrganizationMissing"]</p>
+}
+
+<ErrorMessage Message="@_error" />

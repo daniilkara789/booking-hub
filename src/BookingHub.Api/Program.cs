@@ -12,6 +12,7 @@ using BookingHub.Infrastructure;
 using BookingHub.Infrastructure.Persistence;
 using BookingHub.Infrastructure.Seeding;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
@@ -72,8 +73,13 @@ namespace BookingHub.Api
             app.UseRateLimiter();
             app.UseAuthentication();
             app.UseAuthorization();
+            app.MapStaticAssets();
             app.MapControllers();
             app.MapHealthChecks("/health");
+
+            // unknown API addresses stay 404, all the others are pages of the site
+            app.MapFallback("/api/{**path}", () => Results.NotFound());
+            app.MapFallbackToFile("index.html");
         }
 
         private static async Task InitializeDatabaseAsync(WebApplication app)

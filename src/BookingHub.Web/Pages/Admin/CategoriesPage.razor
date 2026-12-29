@@ -1,0 +1,39 @@
+@page "/admin/categories"
+@attribute [Authorize(Roles = nameof(UserRole.Administrator))]
+@inherits ApiComponentBase
+
+<PageTitle>@L["NavCategories"] - BookingHub</PageTitle>
+<div class="heading">
+    <h1>@L["NavCategories"]</h1>
+    <button type="button" @onclick="() => _isFormOpen = !_isFormOpen">@L[_isFormOpen ? "CloseForm" : "AddCategory"]</button>
+</div>
+<p class="hint">@L["CategoriesHint"]</p>
+
+@if (_isFormOpen)
+{
+    <CategoryForm OnCreated="ReloadAsync" />
+}
+
+<ErrorMessage Message="@_error" />
+
+@foreach (CategoryResponse category in _categories)
+{
+    <section class="card" @key="category.Id">
+        <h2>@category.Name</h2>
+        <p class="hint">@L["CategoryRules", category.SlotStepMinutes, category.MinLeadTimeMinutes, category.ChangeDeadlineMinutes, category.MaxAdvanceDays]</p>
+        <div class="chips">
+            @foreach (SpecializationResponse specialization in category.Specializations)
+            {
+                <span class="chip">@specialization.Name</span>
+            }
+        </div>
+        @if (_specializationFormOf == category.Id)
+        {
+            <SpecializationForm CategoryId="category.Id" OnCreated="ReloadAsync" />
+        }
+        else
+        {
+            <button type="button" class="ghost" @onclick="() => _specializationFormOf = category.Id">@L["AddSpecialization"]</button>
+        }
+    </section>
+}

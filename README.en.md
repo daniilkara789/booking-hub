@@ -2,7 +2,7 @@
 
 [Русский](README.md) · **English**
 
-REST API for booking services at a barbershop and a private clinic. .NET 10, PostgreSQL.
+A booking service for a barbershop and a private clinic. Blazor WebAssembly site, ASP.NET Core REST API, PostgreSQL. .NET 10.
 
 ## About
 
@@ -23,7 +23,7 @@ Docker is required:
 docker compose up --build
 ```
 
-Swagger UI: <http://localhost:8080/swagger>. Administrator for local use: `admin@bookinghub.local` / `Admin12345!`.
+Site: <http://localhost:8080>. Swagger UI: <http://localhost:8080/swagger>. Administrator for local use: `admin@bookinghub.local` / `Admin12345!`.
 
 To run the API without a container (.NET 10 SDK is required):
 
@@ -38,8 +38,10 @@ Migrations and the initial catalog are applied at startup when `Seed:Enabled` is
 
 ```
 src/
+  BookingHub.Web             Blazor WebAssembly site
+  BookingHub.Contracts       requests and responses shared by the API and the site
   BookingHub.Domain          entities, booking rules, slot calculation
-  BookingHub.Application     use cases, requests and responses, validation
+  BookingHub.Application     use cases and validation
   BookingHub.Infrastructure  EF Core, PostgreSQL, JWT, initial catalog
   BookingHub.Api             controllers, error handling, OpenAPI
 tests/
@@ -47,7 +49,7 @@ tests/
   BookingHub.IntegrationTests  the whole API on a real PostgreSQL (Testcontainers)
 ```
 
-Dependencies point to the domain: `Api → Infrastructure → Application → Domain`.
+Dependencies point to the domain: `Api → Infrastructure → Application → Contracts → Domain`. The site depends only on `Contracts` and `Domain`.
 
 ### Key decisions
 
@@ -67,6 +69,15 @@ Dependencies point to the domain: `Api → Infrastructure → Application → Do
 | Book at least | 1 hour ahead | 2 hours ahead |
 | Move or cancel at least | 2 hours ahead | 24 hours ahead |
 | Booking horizon | 30 days | 60 days |
+
+## Site
+
+The first screen is sign-in and registration. The interface then depends on the role, while the API always checks the rights.
+
+- **A customer** chooses a category, an organization, a service, a specialist and a time, sees their own bookings, moves and cancels them.
+- **An administrator** sees all bookings with filters, completes visits, adds categories, organizations, services and specialists, and edits schedules.
+
+New users are registered as customers. The site is served from the same address as the API and has Russian and English, a dark theme and a phone layout.
 
 ## Languages
 
@@ -99,7 +110,7 @@ If the database was created before English was added, the migration keeps the da
 | GET | `/api/bookings/{id}` | owner, administrator |
 | POST | `/api/bookings/{id}/reschedule`, `/api/bookings/{id}/cancel` | owner, administrator |
 | POST | `/api/bookings/{id}/complete` | administrator |
-| POST, PUT | `/api/admin/...` | administrator |
+| GET, POST, PUT | `/api/admin/...` | administrator |
 
 Errors use the Problem Details format: `400` invalid request, `404` not found, `409` the time is taken, `422` a booking rule is violated. The `code` field of `401` at login, `404`, `409` and `422` errors does not depend on the language, for example `TimeAlreadyTaken`. Technical JSON parsing errors are always in English.
 

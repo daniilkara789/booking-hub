@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
+using BookingHub.Contracts.Scheduling;
 using BookingHub.Domain.Entities;
 using BookingHub.Domain.Scheduling;
 

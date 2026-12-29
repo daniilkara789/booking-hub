@@ -1,4 +1,4 @@
-using BookingHub.Application.Localization;
+using BookingHub.Contracts.Localization;
 
 namespace BookingHub.Infrastructure.Seeding
 {

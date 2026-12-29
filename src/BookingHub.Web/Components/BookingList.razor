@@ -1,0 +1,27 @@
+@inherits ApiComponentBase
+
+<ErrorMessage Message="@_error" />
+
+@if (_bookings is not null)
+{
+    @if (_bookings.TotalCount == 0)
+    {
+        @Empty
+    }
+    @foreach (BookingResponse booking in _bookings.Items)
+    {
+        <BookingCard @key="booking.Id" Booking="booking" IsAdministrator="IsAdministrator" OnChanged="LoadAsync" />
+    }
+    @if (PageCount > 1)
+    {
+        <div class="row pager">
+            <button type="button" class="ghost" disabled="@(_isBusy || _page == 1)" @onclick="() => OpenAsync(_page - 1)">@L["Back"]</button>
+            <span>@L["PageOf", _page, PageCount]</span>
+            <button type="button" class="ghost" disabled="@(_isBusy || _page >= PageCount)" @onclick="() => OpenAsync(_page + 1)">@L["Next"]</button>
+        </div>
+    }
+}
+else if (_isBusy)
+{
+    <p class="hint">@L["Loading"]</p>
+}

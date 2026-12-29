@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using BookingHub.Application.Catalog;
+using BookingHub.Contracts.Catalog;
 
 namespace BookingHub.Infrastructure.Seeding
 {

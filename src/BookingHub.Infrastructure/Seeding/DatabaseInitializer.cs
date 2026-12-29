@@ -7,7 +7,7 @@ using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
 using BookingHub.Application.Auth;
-using BookingHub.Application.Catalog;
+using BookingHub.Contracts.Catalog;
 using BookingHub.Domain.Entities;
 using BookingHub.Domain.Enums;
 using BookingHub.Infrastructure.Persistence;

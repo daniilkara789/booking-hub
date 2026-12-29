@@ -1,0 +1,24 @@
+<div class="pair">
+    <label>
+        <span>@Label, RU</span>
+        <input @bind="Value.Ru" required="@Required" maxlength="@MaxLength" />
+    </label>
+    <label>
+        <span>@Label, EN <small>@L["Optional"]</small></span>
+        <input @bind="Value.En" maxlength="@MaxLength" />
+    </label>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Label { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public LocalizedTextModel Value { get; set; } = null!;
+
+    [Parameter]
+    public bool Required { get; set; } = true;
+
+    [Parameter]
+    public int MaxLength { get; set; } = 200;
+}

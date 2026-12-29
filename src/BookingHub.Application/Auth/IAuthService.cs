@@ -1,5 +1,6 @@
 using System.Threading;
 using System.Threading.Tasks;
+using BookingHub.Contracts.Auth;
 
 namespace BookingHub.Application.Auth
 {

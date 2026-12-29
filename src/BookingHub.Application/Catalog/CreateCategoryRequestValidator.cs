@@ -1,4 +1,5 @@
 using BookingHub.Application.Localization;
+using BookingHub.Contracts.Catalog;
 using FluentValidation;
 
 namespace BookingHub.Application.Catalog

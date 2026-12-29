@@ -1,0 +1,14 @@
+@page "/my-bookings"
+@attribute [Authorize(Roles = nameof(UserRole.Customer))]
+
+<PageTitle>@L["NavMyBookings"] - BookingHub</PageTitle>
+<h1>@L["NavMyBookings"]</h1>
+
+<BookingList>
+    <Empty>
+        <section class="empty">
+            <p>@L["NoOwnBookings"]</p>
+            <a class="button" href="book">@L["Book"]</a>
+        </section>
+    </Empty>
+</BookingList>

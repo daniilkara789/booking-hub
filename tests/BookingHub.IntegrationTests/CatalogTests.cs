@@ -3,10 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Threading.Tasks;
-using BookingHub.Api.Controllers;
-using BookingHub.Application.Catalog;
-using BookingHub.Application.Localization;
-using BookingHub.Application.Scheduling;
+using BookingHub.Contracts.Catalog;
+using BookingHub.Contracts.Localization;
+using BookingHub.Contracts.Scheduling;
 using Xunit;
 
 namespace BookingHub.IntegrationTests
@@ -107,6 +106,9 @@ namespace BookingHub.IntegrationTests
 
             // the second call replaces the schedule instead of extending it
             Assert.Equal(HttpStatusCode.NoContent, await admin.PutStatusAsync(workingHoursUrl, workingHours));
+
+            List<WorkingIntervalDto> savedHours = await admin.GetAsync<List<WorkingIntervalDto>>(workingHoursUrl);
+            Assert.Equal(workingHours.Intervals, savedHours);
 
             List<SlotResponse> slots = await admin.FindSlotsAsync(specialistId, serviceId);
             Assert.Equal(3, slots.Count);

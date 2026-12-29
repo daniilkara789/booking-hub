@@ -1,0 +1,42 @@
+@inherits ApiComponentBase
+
+<div class="slots" aria-busy="@_isBusy">
+    <div class="week">
+        <button type="button" class="ghost" disabled="@(_weekStart <= _today)" @onclick="() => MoveWeekAsync(-1)">@L["PreviousWeek"]</button>
+        <button type="button" class="ghost" disabled="@(_weekStart.AddDays(DAYS_IN_WEEK) > LastDate)" @onclick="() => MoveWeekAsync(1)">@L["NextWeek"]</button>
+    </div>
+    <div class="days">
+        @for (int i = 0; i < DAYS_IN_WEEK; i++)
+        {
+            DateOnly date = _weekStart.AddDays(i);
+            <button type="button" class="day" aria-pressed="@(date == _date ? "true" : "false")" disabled="@(date > LastDate)" @onclick="() => SelectDateAsync(date)">
+                <small>@date.ToString("ddd")</small>
+                <b>@date.Day</b>
+                <small>@date.ToString("MMM")</small>
+            </button>
+        }
+    </div>
+
+    <ErrorMessage Message="@_error" />
+
+    @if (_isBusy)
+    {
+        <p class="hint">@L["Loading"]</p>
+    }
+    else if (_slots.Count == 0 && _error is null)
+    {
+        <p class="hint">@L["NoFreeTime"]</p>
+    }
+    else
+    {
+        <p class="hint">@L["LocalTime"]</p>
+        <div class="chips">
+            @foreach (SlotResponse slot in _slots)
+            {
+                <button type="button" class="chip" aria-pressed="@(slot.StartsAt == Selected ? "true" : "false")" @onclick="() => SelectedChanged.InvokeAsync(slot.StartsAt)">
+                    @slot.StartsAt.ToString("HH:mm")
+                </button>
+            }
+        </div>
+    }
+</div>

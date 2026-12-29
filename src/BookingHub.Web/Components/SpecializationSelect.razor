@@ -1,0 +1,29 @@
+<label>
+    <span>@L["Specialization"]</span>
+    <select id="@Id" value="@Value" required @onchange="ChangeAsync">
+        <option value="">@L["NotSelected"]</option>
+        @foreach (SpecializationResponse specialization in Specializations)
+        {
+            <option value="@specialization.Id">@specialization.Name</option>
+        }
+    </select>
+</label>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Id { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<SpecializationResponse> Specializations { get; set; } = null!;
+
+    [Parameter]
+    public Guid? Value { get; set; }
+
+    [Parameter]
+    public EventCallback<Guid?> ValueChanged { get; set; }
+
+    private Task ChangeAsync(ChangeEventArgs args)
+    {
+        return ValueChanged.InvokeAsync(Guid.TryParse(args.Value?.ToString(), out Guid id) ? id : null);
+    }
+}

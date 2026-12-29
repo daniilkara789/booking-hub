@@ -1,3 +1,4 @@
+using BookingHub.Contracts.Auth;
 using BookingHub.Domain.Entities;
 
 namespace BookingHub.Application.Auth

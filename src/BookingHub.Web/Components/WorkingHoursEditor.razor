@@ -1,0 +1,27 @@
+@inherits ApiComponentBase
+
+<div class="hours">
+    @foreach (DayOfWeek day in _days)
+    {
+        <div class="hours-day">
+            <b>@CultureInfo.CurrentCulture.DateTimeFormat.GetDayName(day)</b>
+            <div class="intervals">
+                @foreach (WorkingIntervalModel interval in _intervals.Where(item => item.DayOfWeek == day))
+                {
+                    <span class="interval" @key="interval">
+                        <input type="time" @bind="interval.StartTime" aria-label="@L["From"]" />
+                        <input type="time" @bind="interval.EndTime" aria-label="@L["To"]" />
+                        <button type="button" class="ghost" @onclick="() => _intervals.Remove(interval)">@L["Remove"]</button>
+                    </span>
+                }
+                <button type="button" class="ghost" @onclick="() => AddInterval(day)">@L["AddInterval"]</button>
+            </div>
+        </div>
+    }
+    <ErrorMessage Message="@_error" />
+    @if (_isSaved)
+    {
+        <p class="success" role="status">@L["ScheduleSaved"]</p>
+    }
+    <button type="button" disabled="@_isBusy" @onclick="SaveAsync">@L["SaveSchedule"]</button>
+</div>

@@ -1,8 +1,10 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using BookingHub.Application.Common;
+using BookingHub.Contracts.Catalog;
 using BookingHub.Domain.Entities;
 using BookingHub.Domain.Exceptions;
 using Microsoft.EntityFrameworkCore;
@@ -104,6 +106,27 @@ namespace BookingHub.Application.Catalog
             await _dbContext.SaveChangesAsync(cancellationToken);
 
             return specialist.Id;
+        }
+
+        public async Task<IReadOnlyList<WorkingIntervalDto>> GetWorkingHoursAsync(
+            Guid specialistId,
+            CancellationToken cancellationToken)
+        {
+            Specialist specialist = await _dbContext.Specialists
+                .AsNoTracking()
+                .SingleOrDefaultAsync(candidate => candidate.Id == specialistId, cancellationToken)
+                ?? throw new NotFoundException(ErrorCode.SpecialistNotFound, specialistId);
+
+            return specialist.WorkingHours
+                .OrderBy(interval => interval.DayOfWeek)
+                .ThenBy(interval => interval.StartTime)
+                .Select(interval => new WorkingIntervalDto
+                {
+                    DayOfWeek = interval.DayOfWeek,
+                    StartTime = interval.StartTime,
+                    EndTime = interval.EndTime
+                })
+                .ToList();
         }
 
         public async Task SetWorkingHoursAsync(

@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using BookingHub.Application.Catalog;
+using BookingHub.Contracts.Catalog;
 using BookingHub.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -67,6 +69,14 @@ namespace BookingHub.Api.Controllers
             CancellationToken cancellationToken)
         {
             return CreatedWithId(await _catalogAdminService.CreateSpecialistAsync(organizationId, request, cancellationToken));
+        }
+
+        [HttpGet("specialists/{specialistId:guid}/working-hours")]
+        public async Task<ActionResult<IReadOnlyList<WorkingIntervalDto>>> GetWorkingHoursAsync(
+            Guid specialistId,
+            CancellationToken cancellationToken)
+        {
+            return Ok(await _catalogAdminService.GetWorkingHoursAsync(specialistId, cancellationToken));
         }
 
         /// <summary>

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using BookingHub.Application.Auth;
+using BookingHub.Contracts.Auth;
 using BookingHub.Domain.Entities;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.JsonWebTokens;

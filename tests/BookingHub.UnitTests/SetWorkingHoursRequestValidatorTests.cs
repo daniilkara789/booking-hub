@@ -1,5 +1,6 @@
 using System;
 using BookingHub.Application.Catalog;
+using BookingHub.Contracts.Catalog;
 using Xunit;
 
 namespace BookingHub.UnitTests

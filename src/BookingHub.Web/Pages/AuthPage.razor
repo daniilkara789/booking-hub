@@ -1,0 +1,40 @@
+@inherits ApiComponentBase
+
+<PageTitle>@L[_isRegistration ? "Registration" : "SignIn"] - BookingHub</PageTitle>
+
+<section class="auth">
+    <div class="intro">
+        <h1>@L["WelcomeTitle"]</h1>
+        <p>@L["WelcomeText"]</p>
+    </div>
+    <form class="card" @onsubmit="SubmitAsync">
+        <div class="tabs">
+            <button type="button" aria-pressed="@(_isRegistration ? "false" : "true")" @onclick="() => SetRegistration(false)">@L["SignIn"]</button>
+            <button type="button" aria-pressed="@(_isRegistration ? "true" : "false")" @onclick="() => SetRegistration(true)">@L["Registration"]</button>
+        </div>
+        @if (_isRegistration)
+        {
+            <label>
+                <span>@L["FullName"]</span>
+                <input id="full-name" @bind="_fullName" required maxlength="200" autocomplete="name" />
+            </label>
+            <label>
+                <span>@L["Phone"] <small>@L["Optional"]</small></span>
+                <input id="phone" type="tel" @bind="_phone" pattern="\+?[0-9]{10,15}" title="+79991234567" autocomplete="tel" />
+            </label>
+        }
+        <label>
+            <span>@L["Email"]</span>
+            <input id="email" type="email" @bind="_email" required maxlength="256" autocomplete="email" />
+        </label>
+        <label>
+            <span>@L["Password"] @if (_isRegistration)
+            {
+                <small>@L["PasswordHint"]</small>
+            }</span>
+            <input id="password" type="password" @bind="_password" required minlength="@(_isRegistration ? 8 : 1)" maxlength="128" autocomplete="@(_isRegistration ? "new-password" : "current-password")" />
+        </label>
+        <ErrorMessage Message="@_error" />
+        <button type="submit" disabled="@_isBusy">@L[_isRegistration ? "CreateAccount" : "SignInAction"]</button>
+    </form>
+</section>

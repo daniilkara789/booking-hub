@@ -31,6 +31,9 @@ namespace BookingHub.IntegrationTests
         protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
             builder.UseEnvironment("Testing");
+
+            // outside of Development the files of the site are available only after publishing
+            builder.UseStaticWebAssets();
             builder.UseSetting("ConnectionStrings:BookingDb", _database.GetConnectionString());
             builder.UseSetting("Jwt:SigningKey", "integration-tests-signing-key-0123456789");
             builder.UseSetting("Seed:Enabled", "true");

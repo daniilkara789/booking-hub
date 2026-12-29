@@ -7,10 +7,10 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
-using BookingHub.Application.Auth;
-using BookingHub.Application.Bookings;
-using BookingHub.Application.Catalog;
-using BookingHub.Application.Scheduling;
+using BookingHub.Contracts.Auth;
+using BookingHub.Contracts.Bookings;
+using BookingHub.Contracts.Catalog;
+using BookingHub.Contracts.Scheduling;
 using Xunit;
 
 namespace BookingHub.IntegrationTests

@@ -1,0 +1,36 @@
+@page "/admin/bookings"
+@attribute [Authorize(Roles = nameof(UserRole.Administrator))]
+@inherits ApiComponentBase
+
+<PageTitle>@L["NavBookings"] - BookingHub</PageTitle>
+<h1>@L["NavBookings"]</h1>
+
+<div class="filters">
+    <label>
+        <span>@L["Organization"]</span>
+        <select id="filter-organization" @bind="_organizationId">
+            <option value="">@L["All"]</option>
+            @foreach (OrganizationResponse organization in _organizations)
+            {
+                <option value="@organization.Id">@organization.Name</option>
+            }
+        </select>
+    </label>
+    <label>
+        <span>@L["Status"]</span>
+        <select id="filter-status" @bind="_status">
+            <option value="">@L["All"]</option>
+            @foreach (BookingStatus status in Enum.GetValues<BookingStatus>())
+            {
+                <option value="@status">@L[$"Status{status}"]</option>
+            }
+        </select>
+    </label>
+</div>
+<ErrorMessage Message="@_error" />
+
+<BookingList @key="(_organizationId, _status)" OrganizationId="_organizationId" Status="_status" IsAdministrator="true">
+    <Empty>
+        <p class="empty">@L["NoBookings"]</p>
+    </Empty>
+</BookingList>

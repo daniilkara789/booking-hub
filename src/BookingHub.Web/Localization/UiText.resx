@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AccessDenied" xml:space="preserve">
+    <value>This page is not available to you</value>
+  </data>
+  <data name="ToHome" xml:space="preserve">
+    <value>Go to the start page</value>
+  </data>
+  <data name="PageNotFound" xml:space="preserve">
+    <value>Page not found</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Loading...</value>
+  </data>
+  <data name="UnknownError" xml:space="preserve">
+    <value>Something went wrong. Try again.</value>
+  </data>
+  <data name="NetworkError" xml:space="preserve">
+    <value>The server does not respond. Check that it is running and try again.</value>
+  </data>
+  <data name="OtherLanguage" xml:space="preserve">
+    <value>Русский</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="Registration" xml:space="preserve">
+    <value>Sign up</value>
+  </data>
+  <data name="CreateAccount" xml:space="preserve">
+    <value>Create account</value>
+  </data>
+  <data name="WelcomeTitle" xml:space="preserve">
+    <value>Book a visit in a minute</value>
+  </data>
+  <data name="WelcomeText" xml:space="preserve">
+    <value>Choose a specialist and a convenient time at a barbershop or a private clinic. Your bookings can be moved or cancelled here too.</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="PasswordHint" xml:space="preserve">
+    <value>at least 8 characters</value>
+  </data>
+  <data name="FullName" xml:space="preserve">
+    <value>Full name</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="Optional" xml:space="preserve">
+    <value>optional</value>
+  </data>
+  <data name="NavBook" xml:space="preserve">
+    <value>Book</value>
+  </data>
+  <data name="NavMyBookings" xml:space="preserve">
+    <value>My bookings</value>
+  </data>
+  <data name="NavBookings" xml:space="preserve">
+    <value>Bookings</value>
+  </data>
+  <data name="NavOrganizations" xml:space="preserve">
+    <value>Organizations</value>
+  </data>
+  <data name="NavCategories" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="BookTitle" xml:space="preserve">
+    <value>New booking</value>
+  </data>
+  <data name="ChooseCategory" xml:space="preserve">
+    <value>What do you need?</value>
+  </data>
+  <data name="ChooseOrganization" xml:space="preserve">
+    <value>Where?</value>
+  </data>
+  <data name="ChooseService" xml:space="preserve">
+    <value>Service</value>
+  </data>
+  <data name="ChooseSpecialist" xml:space="preserve">
+    <value>Specialist</value>
+  </data>
+  <data name="ChooseTime" xml:space="preserve">
+    <value>Date and time</value>
+  </data>
+  <data name="CheckBooking" xml:space="preserve">
+    <value>Check the booking</value>
+  </data>
+  <data name="Comment" xml:space="preserve">
+    <value>Comment</value>
+  </data>
+  <data name="Book" xml:space="preserve">
+    <value>Book</value>
+  </data>
+  <data name="BookedTitle" xml:space="preserve">
+    <value>You are booked</value>
+  </data>
+  <data name="BookAnother" xml:space="preserve">
+    <value>Book another visit</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Minutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="PreviousWeek" xml:space="preserve">
+    <value>Earlier</value>
+  </data>
+  <data name="NextWeek" xml:space="preserve">
+    <value>Later</value>
+  </data>
+  <data name="NoFreeTime" xml:space="preserve">
+    <value>No free time on this day. Choose another one.</value>
+  </data>
+  <data name="NoOrganizations" xml:space="preserve">
+    <value>There are no organizations in this category yet.</value>
+  </data>
+  <data name="NoServices" xml:space="preserve">
+    <value>There are no services yet.</value>
+  </data>
+  <data name="NoSpecialists" xml:space="preserve">
+    <value>There are no specialists yet.</value>
+  </data>
+  <data name="NoOwnBookings" xml:space="preserve">
+    <value>You have no bookings yet.</value>
+  </data>
+  <data name="NoBookings" xml:space="preserve">
+    <value>There are no such bookings.</value>
+  </data>
+  <data name="Customer" xml:space="preserve">
+    <value>Customer</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="StatusConfirmed" xml:space="preserve">
+    <value>Confirmed</value>
+  </data>
+  <data name="StatusCompleted" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="StatusCancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Complete" xml:space="preserve">
+    <value>Complete the visit</value>
+  </data>
+  <data name="Reschedule" xml:space="preserve">
+    <value>Move</value>
+  </data>
+  <data name="CancelBooking" xml:space="preserve">
+    <value>Cancel booking</value>
+  </data>
+  <data name="CancelQuestion" xml:space="preserve">
+    <value>Cancel this booking?</value>
+  </data>
+  <data name="CancelConfirm" xml:space="preserve">
+    <value>Yes, cancel</value>
+  </data>
+  <data name="SaveNewTime" xml:space="preserve">
+    <value>Save the new time</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="PageOf" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="Organization" xml:space="preserve">
+    <value>Organization</value>
+  </data>
+  <data name="OrganizationMissing" xml:space="preserve">
+    <value>The organization was not found.</value>
+  </data>
+  <data name="AddOrganization" xml:space="preserve">
+    <value>Add organization</value>
+  </data>
+  <data name="AddService" xml:space="preserve">
+    <value>Add service</value>
+  </data>
+  <data name="AddSpecialist" xml:space="preserve">
+    <value>Add specialist</value>
+  </data>
+  <data name="AddCategory" xml:space="preserve">
+    <value>Add category</value>
+  </data>
+  <data name="AddSpecialization" xml:space="preserve">
+    <value>Add specialization</value>
+  </data>
+  <data name="CloseForm" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Specialization" xml:space="preserve">
+    <value>Specialization</value>
+  </data>
+  <data name="NotSelected" xml:space="preserve">
+    <value>Not selected</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Bio" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="TimeZone" xml:space="preserve">
+    <value>Time zone</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>Currency</value>
+  </data>
+  <data name="Duration" xml:space="preserve">
+    <value>Duration, minutes</value>
+  </data>
+  <data name="Price" xml:space="preserve">
+    <value>Price</value>
+  </data>
+  <data name="Services" xml:space="preserve">
+    <value>Services</value>
+  </data>
+  <data name="Specialists" xml:space="preserve">
+    <value>Specialists</value>
+  </data>
+  <data name="Schedule" xml:space="preserve">
+    <value>Schedule</value>
+  </data>
+  <data name="From" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="To" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="AddInterval" xml:space="preserve">
+    <value>Add time</value>
+  </data>
+  <data name="SaveSchedule" xml:space="preserve">
+    <value>Save schedule</value>
+  </data>
+  <data name="ScheduleSaved" xml:space="preserve">
+    <value>The schedule is saved.</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="CodeHint" xml:space="preserve">
+    <value>a-z, 0-9 and hyphen</value>
+  </data>
+  <data name="CategoriesHint" xml:space="preserve">
+    <value>A category sets the booking rules for its organizations.</value>
+  </data>
+  <data name="CategoryRules" xml:space="preserve">
+    <value>Slot step: {0} min. Booking at least {1} min ahead, changes at least {2} min ahead. Open for {3} days.</value>
+  </data>
+  <data name="SlotStep" xml:space="preserve">
+    <value>Slot step, minutes</value>
+  </data>
+  <data name="MinLeadTime" xml:space="preserve">
+    <value>Booking ahead, minutes</value>
+  </data>
+  <data name="ChangeDeadline" xml:space="preserve">
+    <value>Changes ahead, minutes</value>
+  </data>
+  <data name="MaxAdvance" xml:space="preserve">
+    <value>Booking horizon, days</value>
+  </data>
+  <data name="NoSpecializations" xml:space="preserve">
+    <value>Add a specialization to the category first.</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="LocalTime" xml:space="preserve">
+    <value>The time is local for the organization.</value>
+  </data>
+</root>

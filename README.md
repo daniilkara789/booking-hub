@@ -2,7 +2,7 @@
 
 **Русский** · [English](README.en.md)
 
-REST API для записи на услуги: барбершоп и частная клиника. .NET 10, PostgreSQL.
+Сервис записи на услуги: барбершоп и частная клиника. Сайт на Blazor WebAssembly, REST API на ASP.NET Core, PostgreSQL. .NET 10.
 
 ## О проекте
 
@@ -23,7 +23,7 @@ REST API для записи на услуги: барбершоп и частн
 docker compose up --build
 ```
 
-Swagger UI: <http://localhost:8080/swagger>. Администратор для локального запуска: `admin@bookinghub.local` / `Admin12345!`.
+Сайт: <http://localhost:8080>. Swagger UI: <http://localhost:8080/swagger>. Администратор для локального запуска: `admin@bookinghub.local` / `Admin12345!`.
 
 Без контейнера для API (нужен .NET 10 SDK):
 
@@ -38,8 +38,10 @@ dotnet run --project src/BookingHub.Api
 
 ```
 src/
+  BookingHub.Web             сайт на Blazor WebAssembly
+  BookingHub.Contracts       запросы и ответы, общие для API и сайта
   BookingHub.Domain          сущности, правила записи, расчёт слотов
-  BookingHub.Application     сценарии, запросы и ответы, валидация
+  BookingHub.Application     сценарии и валидация
   BookingHub.Infrastructure  EF Core, PostgreSQL, JWT, стартовый каталог
   BookingHub.Api             контроллеры, обработка ошибок, OpenAPI
 tests/
@@ -47,7 +49,7 @@ tests/
   BookingHub.IntegrationTests  API целиком на настоящем PostgreSQL (Testcontainers)
 ```
 
-Зависимости направлены к домену: `Api → Infrastructure → Application → Domain`.
+Зависимости направлены к домену: `Api → Infrastructure → Application → Contracts → Domain`. Сайт зависит только от `Contracts` и `Domain`.
 
 ### Ключевые решения
 
@@ -67,6 +69,15 @@ tests/
 | Запись не позднее чем за | 1 час | 2 часа |
 | Перенос и отмена не позднее чем за | 2 часа | 24 часа |
 | Запись вперёд | 30 дней | 60 дней |
+
+## Сайт
+
+Первый экран: вход и регистрация. Дальше интерфейс зависит от роли, а права в любом случае проверяет API.
+
+- **Клиент** выбирает категорию, организацию, услугу, специалиста и время, видит свои записи, переносит и отменяет их.
+- **Администратор** видит все записи с фильтрами, завершает визиты, добавляет категории, организации, услуги и специалистов, меняет расписание.
+
+Новые пользователи регистрируются как клиенты. Сайт открывается с того же адреса, что и API, есть русский и английский языки, тёмная тема и версия для телефона.
 
 ## Языки
 
@@ -99,7 +110,7 @@ curl "http://localhost:8080/api/categories?culture=en"
 | GET | `/api/bookings/{id}` | владелец, администратор |
 | POST | `/api/bookings/{id}/reschedule`, `/api/bookings/{id}/cancel` | владелец, администратор |
 | POST | `/api/bookings/{id}/complete` | администратор |
-| POST, PUT | `/api/admin/...` | администратор |
+| GET, POST, PUT | `/api/admin/...` | администратор |
 
 Ошибки возвращаются в формате Problem Details: `400` неверный запрос, `404` не найдено, `409` время занято, `422` нарушено правило записи. Поле `code` у ошибок `401` при входе, `404`, `409` и `422` не зависит от языка, например `TimeAlreadyTaken`. Технические ошибки разбора JSON остаются на английском.
 

@@ -1,0 +1,19 @@
+@inherits ApiComponentBase
+
+<form class="card" @onsubmit="CreateAsync">
+    <SpecializationSelect Id="service-specialization" Specializations="Specializations" @bind-Value="_specializationId" />
+    <LocalizedInput Label="@L["Name"]" Value="_name" />
+    <LocalizedInput Label="@L["Description"]" Value="_description" Required="false" MaxLength="1000" />
+    <div class="pair">
+        <label>
+            <span>@L["Duration"]</span>
+            <input id="duration" type="number" min="5" max="720" @bind="_durationMinutes" required />
+        </label>
+        <label>
+            <span>@L["Price"], @CurrencyCode</span>
+            <input id="price" type="number" min="0" max="99999999" step="0.01" @bind="_price" required />
+        </label>
+    </div>
+    <ErrorMessage Message="@_error" />
+    <button type="submit" disabled="@_isBusy">@L["Add"]</button>
+</form>

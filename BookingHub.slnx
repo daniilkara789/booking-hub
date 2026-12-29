@@ -2,8 +2,10 @@
   <Folder Name="/src/">
     <Project Path="src/BookingHub.Api/BookingHub.Api.csproj" />
     <Project Path="src/BookingHub.Application/BookingHub.Application.csproj" />
+    <Project Path="src/BookingHub.Contracts/BookingHub.Contracts.csproj" />
     <Project Path="src/BookingHub.Domain/BookingHub.Domain.csproj" />
     <Project Path="src/BookingHub.Infrastructure/BookingHub.Infrastructure.csproj" />
+    <Project Path="src/BookingHub.Web/BookingHub.Web.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/BookingHub.IntegrationTests/BookingHub.IntegrationTests.csproj" />

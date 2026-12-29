@@ -4,10 +4,10 @@ using System.Linq;
 using System.Net;
 using System.Text.Json;
 using System.Threading.Tasks;
-using BookingHub.Application.Auth;
-using BookingHub.Application.Bookings;
-using BookingHub.Application.Catalog;
-using BookingHub.Application.Scheduling;
+using BookingHub.Contracts.Auth;
+using BookingHub.Contracts.Bookings;
+using BookingHub.Contracts.Catalog;
+using BookingHub.Contracts.Scheduling;
 using Xunit;
 
 namespace BookingHub.IntegrationTests

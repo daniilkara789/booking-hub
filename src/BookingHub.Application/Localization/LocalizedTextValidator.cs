@@ -1,3 +1,4 @@
+using BookingHub.Contracts.Localization;
 using FluentValidation;
 
 namespace BookingHub.Application.Localization

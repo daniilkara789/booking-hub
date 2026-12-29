@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using BookingHub.Application.Localization;
+using BookingHub.Contracts.Localization;
 using BookingHub.Domain.Exceptions;
 using Xunit;
 

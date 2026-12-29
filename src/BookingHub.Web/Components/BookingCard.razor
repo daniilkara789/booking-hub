@@ -1,0 +1,54 @@
+@inherits ApiComponentBase
+
+<article class="card booking">
+    <div class="when">
+        <b>@Booking.StartsAt.ToString("HH:mm")</b>
+        <span>@Booking.StartsAt.ToString("d MMMM, ddd")</span>
+    </div>
+    <div class="what">
+        <h3>@Booking.ServiceName</h3>
+        <p>@Booking.SpecialistName, @Booking.OrganizationName</p>
+        <p class="hint">@Booking.Address</p>
+        @if (IsAdministrator)
+        {
+            <p>@L["Customer"]: <b>@Booking.CustomerName</b></p>
+        }
+        @if (!string.IsNullOrEmpty(Booking.Comment))
+        {
+            <p class="comment">@Booking.Comment</p>
+        }
+    </div>
+    <div class="side">
+        <span class="status @Booking.Status.ToString().ToLowerInvariant()">@L[$"Status{Booking.Status}"]</span>
+        <b>@PriceFormatter.Format(Booking.Price, Booking.CurrencyCode)</b>
+    </div>
+
+    @if (Booking.Status == BookingStatus.Confirmed)
+    {
+        <div class="actions">
+            @if (_mode == Mode.View)
+            {
+                @if (IsAdministrator && Booking.StartsAt <= DateTimeOffset.Now)
+                {
+                    <button type="button" disabled="@_isBusy" @onclick="CompleteAsync">@L["Complete"]</button>
+                }
+                <button type="button" class="secondary" @onclick="() => SetMode(Mode.Reschedule)">@L["Reschedule"]</button>
+                <button type="button" class="ghost" @onclick="() => SetMode(Mode.Cancel)">@L["CancelBooking"]</button>
+            }
+            else if (_mode == Mode.Cancel)
+            {
+                <span>@L["CancelQuestion"]</span>
+                <button type="button" class="danger" disabled="@_isBusy" @onclick="CancelAsync">@L["CancelConfirm"]</button>
+                <button type="button" class="ghost" @onclick="() => SetMode(Mode.View)">@L["Back"]</button>
+            }
+            else
+            {
+                <SlotPicker SpecialistId="Booking.SpecialistId" ServiceId="Booking.ServiceId" @bind-Selected="_newStart" />
+                <button type="button" disabled="@(_isBusy || _newStart is null)" @onclick="RescheduleAsync">@L["SaveNewTime"]</button>
+                <button type="button" class="ghost" @onclick="() => SetMode(Mode.View)">@L["Back"]</button>
+            }
+        </div>
+    }
+
+    <ErrorMessage Message="@_error" />
+</article>

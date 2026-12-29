@@ -1,0 +1,29 @@
+@inherits ApiComponentBase
+
+<form class="card" @onsubmit="CreateAsync">
+    <label>
+        <span>@L["Code"] <small>@L["CodeHint"]</small></span>
+        <input id="category-code" @bind="_code" required maxlength="50" pattern="[a-z0-9\-]+" />
+    </label>
+    <LocalizedInput Label="@L["Name"]" Value="_name" />
+    <div class="pair">
+        <label>
+            <span>@L["SlotStep"]</span>
+            <input id="slot-step" type="number" min="5" max="240" @bind="_slotStepMinutes" required />
+        </label>
+        <label>
+            <span>@L["MinLeadTime"]</span>
+            <input id="lead-time" type="number" min="0" max="43200" @bind="_minLeadTimeMinutes" required />
+        </label>
+        <label>
+            <span>@L["ChangeDeadline"]</span>
+            <input id="change-deadline" type="number" min="0" max="43200" @bind="_changeDeadlineMinutes" required />
+        </label>
+        <label>
+            <span>@L["MaxAdvance"]</span>
+            <input id="max-advance" type="number" min="1" max="365" @bind="_maxAdvanceDays" required />
+        </label>
+    </div>
+    <ErrorMessage Message="@_error" />
+    <button type="submit" disabled="@_isBusy">@L["Add"]</button>
+</form>

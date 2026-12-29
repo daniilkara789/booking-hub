@@ -1,0 +1,31 @@
+@inherits LayoutComponentBase
+@inject SessionAuthenticationStateProvider Session
+@inject LanguageService Language
+@inject NavigationManager Navigation
+
+<header class="top">
+    <a class="brand" href="">BookingHub</a>
+    <AuthorizeView Roles="@nameof(UserRole.Customer)">
+        <nav>
+            <NavLink href="book">@L["NavBook"]</NavLink>
+            <NavLink href="my-bookings">@L["NavMyBookings"]</NavLink>
+        </nav>
+    </AuthorizeView>
+    <AuthorizeView Roles="@nameof(UserRole.Administrator)">
+        <nav>
+            <NavLink href="admin/bookings">@L["NavBookings"]</NavLink>
+            <NavLink href="admin/organizations">@L["NavOrganizations"]</NavLink>
+            <NavLink href="admin/categories">@L["NavCategories"]</NavLink>
+        </nav>
+    </AuthorizeView>
+    <div class="account">
+        <AuthorizeView>
+            <span class="email">@context.User.Identity?.Name</span>
+            <button type="button" class="ghost" @onclick="SignOutAsync">@L["SignOut"]</button>
+        </AuthorizeView>
+        <button type="button" class="ghost" @onclick="ChangeLanguageAsync">@L["OtherLanguage"]</button>
+    </div>
+</header>
+<main>
+    @Body
+</main>

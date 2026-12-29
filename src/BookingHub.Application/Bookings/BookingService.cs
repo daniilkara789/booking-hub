@@ -5,6 +5,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using BookingHub.Application.Common;
 using BookingHub.Application.Scheduling;
+using BookingHub.Contracts.Bookings;
+using BookingHub.Contracts.Common;
 using BookingHub.Domain.Entities;
 using BookingHub.Domain.Exceptions;
 using BookingHub.Domain.Scheduling;
@@ -69,7 +71,7 @@ namespace BookingHub.Application.Bookings
 
         public async Task<BookingResponse> GetAsync(Guid bookingId, CancellationToken cancellationToken)
         {
-            return BookingResponse.FromEntity(await FindAsync(bookingId, cancellationToken));
+            return (await FindAsync(bookingId, cancellationToken)).ToResponse();
         }
 
         public async Task<PagedResponse<BookingResponse>> GetListAsync(
@@ -98,7 +100,7 @@ namespace BookingHub.Application.Bookings
 
             return new PagedResponse<BookingResponse>
             {
-                Items = bookings.ConvertAll(BookingResponse.FromEntity),
+                Items = bookings.ConvertAll(booking => booking.ToResponse()),
                 Page = request.Page,
                 PageSize = request.PageSize,
                 TotalCount = totalCount
@@ -121,7 +123,7 @@ namespace BookingHub.Application.Bookings
             booking.Reschedule(slot, _timeProvider.GetUtcNow(), GetChangeDeadline(booking));
             await _dbContext.SaveChangesAsync(cancellationToken);
 
-            return BookingResponse.FromEntity(booking);
+            return booking.ToResponse();
         }
 
         public async Task<BookingResponse> CancelAsync(Guid bookingId, CancellationToken cancellationToken)
@@ -130,7 +132,7 @@ namespace BookingHub.Application.Bookings
             booking.Cancel(_timeProvider.GetUtcNow(), GetChangeDeadline(booking));
             await _dbContext.SaveChangesAsync(cancellationToken);
 
-            return BookingResponse.FromEntity(booking);
+            return booking.ToResponse();
         }
 
         public async Task<BookingResponse> CompleteAsync(Guid bookingId, CancellationToken cancellationToken)
@@ -139,7 +141,7 @@ namespace BookingHub.Application.Bookings
             booking.Complete(_timeProvider.GetUtcNow());
             await _dbContext.SaveChangesAsync(cancellationToken);
 
-            return BookingResponse.FromEntity(booking);
+            return booking.ToResponse();
         }
 
         /// <summary>

@@ -2,6 +2,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using BookingHub.Api.Auth;
 using BookingHub.Application.Auth;
+using BookingHub.Contracts.Auth;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 

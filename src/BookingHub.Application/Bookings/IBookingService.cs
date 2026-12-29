@@ -1,7 +1,8 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using BookingHub.Application.Common;
+using BookingHub.Contracts.Bookings;
+using BookingHub.Contracts.Common;
 
 namespace BookingHub.Application.Bookings
 {

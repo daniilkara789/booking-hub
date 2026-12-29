@@ -1,0 +1,57 @@
+@page "/admin/organizations"
+@attribute [Authorize(Roles = nameof(UserRole.Administrator))]
+@inherits ApiComponentBase
+
+<PageTitle>@L["NavOrganizations"] - BookingHub</PageTitle>
+<div class="heading">
+    <h1>@L["NavOrganizations"]</h1>
+    <button type="button" @onclick="() => _isFormOpen = !_isFormOpen">@L[_isFormOpen ? "CloseForm" : "AddOrganization"]</button>
+</div>
+
+@if (_isFormOpen)
+{
+    <form class="card" @onsubmit="CreateAsync">
+        <label>
+            <span>@L["Category"]</span>
+            <select id="category" @bind="_categoryId" required>
+                <option value="">@L["NotSelected"]</option>
+                @foreach (CategoryResponse category in _categories)
+                {
+                    <option value="@category.Id">@category.Name</option>
+                }
+            </select>
+        </label>
+        <LocalizedInput Label="@L["Name"]" Value="_name" />
+        <LocalizedInput Label="@L["Address"]" Value="_address" MaxLength="500" />
+        <div class="pair">
+            <label>
+                <span>@L["TimeZone"]</span>
+                <input id="time-zone" @bind="_timeZoneId" required list="time-zones" />
+                <datalist id="time-zones">
+                    @foreach (string timeZone in _timeZones)
+                    {
+                        <option value="@timeZone"></option>
+                    }
+                </datalist>
+            </label>
+            <label>
+                <span>@L["Currency"]</span>
+                <input id="currency" @bind="_currencyCode" required pattern="[A-Z]{3}" title="RUB" maxlength="3" />
+            </label>
+        </div>
+        <button type="submit" disabled="@_isBusy">@L["Add"]</button>
+    </form>
+}
+
+<ErrorMessage Message="@_error" />
+
+<div class="options">
+    @foreach (OrganizationResponse organization in _organizations)
+    {
+        <a class="option" href="admin/organizations/@organization.Id">
+            <small>@GetCategoryName(organization)</small>
+            <b>@organization.Name</b>
+            <small>@organization.Address</small>
+        </a>
+    }
+</div>

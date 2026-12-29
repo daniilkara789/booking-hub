@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Threading.Tasks;
-using BookingHub.Application.Bookings;
-using BookingHub.Application.Catalog;
-using BookingHub.Application.Common;
-using BookingHub.Application.Scheduling;
+using BookingHub.Contracts.Bookings;
+using BookingHub.Contracts.Catalog;
+using BookingHub.Contracts.Common;
+using BookingHub.Contracts.Scheduling;
 using BookingHub.Domain.Enums;
 using Xunit;
 

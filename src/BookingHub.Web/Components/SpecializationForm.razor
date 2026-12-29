@@ -1,0 +1,11 @@
+@inherits ApiComponentBase
+
+<form @onsubmit="CreateAsync">
+    <label>
+        <span>@L["Code"] <small>@L["CodeHint"]</small></span>
+        <input id="specialization-code" @bind="_code" required maxlength="50" pattern="[a-z0-9\-]+" />
+    </label>
+    <LocalizedInput Label="@L["Name"]" Value="_name" />
+    <ErrorMessage Message="@_error" />
+    <button type="submit" disabled="@_isBusy">@L["Add"]</button>
+</form>
